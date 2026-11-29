@@ -121,7 +121,7 @@ table.hist td.n{text-align:center;font-weight:700}
 (function(){
   var BASE = "https://raw.githubusercontent.com/Grail-Systems/carrizo_wilcox_aquifer/main/frontend/meeting_watch/";
   // Email alerts: paste the Brevo form's action URL here once the list is set up. Until then the page says so plainly.
-  var ALERT_FORM = "";
+  var ALERT_FORM = "https://20270e22.sibforms.com/serve/MUIFAA4dGjUqTHSPHIAjmdmgryvh7mbP3iJ7U8Z38e4KEsxs2Sr8o-JC4jBotU2YuSDHH0xkYAMR8ZgMqzOWOMqy35yqUWVlQYYd2IMrritTSIHiXVZn3km0ho6d1BQCW5pneIiNe_8UXy2-oxlrgGGHbtBTjJUdCfDKJ8K_gWW2qX-9LyLL6q7A4LCOJ-a87ZK2mJGrc3mm5UWppA==";
   var MON = ["Jan.","Feb.","March","April","May","June","July","Aug.","Sept.","Oct.","Nov.","Dec."];
   var DAY = ["Sun.","Mon.","Tue.","Wed.","Thu.","Fri.","Sat."];
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
@@ -141,10 +141,10 @@ table.hist td.n{text-align:center;font-weight:700}
   if (ALERT_FORM) {
     box.innerHTML = '<form id="f" method="post" action="' + esc(ALERT_FORM) + '">' +
       '<label for="em">Your email</label><input id="em" name="EMAIL" type="email" autocomplete="email" required>' +
-      '<label for="co">Your county (optional)</label><input id="co" name="COUNTY" type="text" autocomplete="address-level2">' +
       '<input class="hp" name="email_address_check" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<input type="hidden" name="locale" value="en">' +
-      '<button type="submit">Email me new meetings</button><p class="msg" id="msg" role="status"></p></form>';
+      '<button type="submit">Email me new meetings</button><p class="msg" id="msg" role="status"></p>' +
+      '<p class="src">We\'ll send you one email to confirm. Click the link in it and you\'re signed up. After that we only write when a new meeting is posted, and you can unsubscribe any time.</p></form>';
   } else {
     box.innerHTML = '<p><b>Email alerts are being set up now.</b> Until they open, this page updates every hour on its own. Bookmark it, or join the coalition on <a href="https://www.facebook.com/groups/1249053690274921">Facebook</a> and we\'ll post when alerts go live.</p>';
   }
