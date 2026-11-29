@@ -119,8 +119,7 @@ table.hist td.n{text-align:center;font-weight:700}
 </footer>
 <script>
 (function(){
-  var BASE = "https://raw.githubusercontent.com/Grail-Systems/carrizo_wilcox_aquifer/main/data-engine/meeting_watch/";
-  var REPO = "https://github.com/Grail-Systems/carrizo_wilcox_aquifer/blob/main/data-engine/meeting_watch/";
+  var BASE = "https://raw.githubusercontent.com/Grail-Systems/carrizo_wilcox_aquifer/main/frontend/meeting_watch/";
   // Email alerts: paste the Brevo form's action URL here once the list is set up. Until then the page says so plainly.
   var ALERT_FORM = "";
   var MON = ["Jan.","Feb.","March","April","May","June","July","Aug.","Sept.","Oct.","Nov.","Dec."];
@@ -204,7 +203,7 @@ table.hist td.n{text-align:center;font-weight:700}
       tr.innerHTML = "<td>" + esc(nice(meetingDate(f), true)) + "</td><td>" + esc(x.body) + "</td><td>" + esc(f.session || "") + (f.emergency_cited ? "<br><small>emergency wording in agenda</small>" : "") + "</td>" +
         "<td>" + (pst ? esc(nice(pst.date)) : "unreadable") + "</td><td>" + (wd ? esc(nice(wd)) + "<br><small>" + esc(clock(wd)) + "</small>" : "") + "</td>" +
         '<td class="n">' + (a ? a.count : "–") + '</td><td class="n">' + (w ? w.count : "–") + "</td><td>" + holTxt + "</td>" +
-        '<td><a href="' + esc(x.url) + '">County</a>' + (x.versions && x.versions.length ? ' · <a href="' + esc(REPO + x.versions[x.versions.length-1].copy) + '">saved copy</a>' : "") + "</td>";
+        '<td><a href="' + esc(x.url) + '">County</a>' + "</td>";
       tb.appendChild(tr);
     });
     var t = document.getElementById("tally");
@@ -231,7 +230,7 @@ table.hist td.n{text-align:center;font-weight:700}
     var ks = Object.keys(skipped);
     if (ks.length) html += '<span class="note">Skipped as closed: ' + ks.map(function(k){ return esc(nice(k, true)) + " (" + esc(skipped[k]) + ")"; }).join("; ") + "</span>";
     if (f.emergency_cited) html += '<span class="note">This agenda includes emergency wording. Emergency meetings follow a different notice rule (Gov\'t Code 551.045).</span>';
-    html += '<div class="links"><a href="' + esc(x.url) + '">Open the agenda</a>' + (x.versions && x.versions.length ? '<a href="' + esc(REPO + x.versions[x.versions.length-1].copy) + '">Our saved copy</a>' : "") + "</div>";
+    html += '<div class="links"><a href="' + esc(x.url) + '">Open the agenda</a>' + "</div>";
     li.innerHTML = html;
     return li;
   }
@@ -239,7 +238,7 @@ table.hist td.n{text-align:center;font-weight:700}
   function fail(){
     var st = document.getElementById("status");
     st.className = "status bad";
-    st.innerHTML = 'The latest check didn\'t load. You can see the same data on <a href="' + REPO + 'report.md">GitHub</a>.';
+    st.innerHTML = 'The latest check didn\'t load. Try again in a few minutes, or email <a href="mailto:hello@easttexaslegacycoalition.org">hello@easttexaslegacycoalition.org</a>.';
   }
   var bust = "?t=" + Math.floor(Date.now() / 300000);
   Promise.all([
