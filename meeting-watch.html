@@ -39,6 +39,8 @@
 .calbtn{display:inline-block;padding:.45rem .9rem;border-radius:8px;background:var(--green-mid,#3d5a48);color:#fff;font-weight:700;text-decoration:none}
 .flags{margin:.5rem 0 0;display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
 .flags b{font-size:.85rem;margin-right:.2rem}
+.cxl{display:inline-block;font-size:.85rem;font-weight:800;padding:.2rem .6rem;border-radius:6px;background:#b3261e;color:#fff;margin:.4rem .4rem 0 0}
+li.is-cxl h3{text-decoration:line-through}
 .flag{display:inline-block;font-size:.8rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;background:#e9c46a;color:#1b2a22}
 table.hist{width:100%;border-collapse:collapse;font-size:.93rem;margin:1rem 0}
 table.hist th,table.hist td{border-bottom:1px solid var(--line);padding:.45rem .4rem;text-align:left;vertical-align:top}
@@ -172,7 +174,10 @@ table.hist td.n{text-align:center;font-weight:700}
     box.innerHTML = '<p><b>Email alerts are being set up now.</b> Until they open, this page updates every hour on its own. Bookmark it, or join the coalition on <a href="https://www.facebook.com/groups/1249053690274921">Facebook</a> and we\'ll post when alerts go live.</p>';
   }
 
-  var bodyFilter = "", topicFilter = "", latestBy = {};
+  var bodyFilter = "", topicFilter = "", latestBy = {}, cxlKeys = {};
+  function cxlKey(x){ return x.body + "|" + String(meetingDate(x.facts) || "").slice(0, 10); }
+  function isCxl(x){ return !!(x.facts.cancelled || cxlKeys[cxlKey(x)]); }
+  function cancelHtml(x){ return isCxl(x) ? '<div><span class="cxl">Cancelled</span><span class="note" style="display:inline">The board posted that this meeting is cancelled. Check the notice before you go.</span></div>' : ""; }
   function hasTopic(x){ return !topicFilter || (x.facts.flags || []).indexOf(topicFilter) >= 0; }
   function flagsHtml(f){ return (f.flags && f.flags.length) ? '<div class="flags"><b>Agenda mentions:</b>' + f.flags.map(function(g){ return '<span class="flag">' + esc(g) + "</span>"; }).join("") + "</div>" : ""; }
   var lastArgs = null;
@@ -205,6 +210,7 @@ table.hist td.n{text-align:center;font-weight:700}
       (ok ? " All sources answered." : " One source didn't answer on the last check; we'll keep trying every hour.");
     if (!ok) st.className = "status bad";
 
+    cxlKeys = {}; docs.forEach(function(x){ if (x.facts.cancelled) cxlKeys[cxlKey(x)] = 1; });
     var up = docs.filter(function(x){ return meetingDate(x.facts) >= today && (!bodyFilter || x.body === bodyFilter) && hasTopic(x); }).reverse();
     var ul = document.getElementById("upcoming"); ul.innerHTML = "";
     if (!up.length) ul.innerHTML = "<li>No upcoming meeting is posted yet" + (bodyFilter ? " for " + esc(bodyFilter) : "") + (topicFilter ? " that mentions " + esc(topicFilter) : "") + ". This page checks every hour.</li>";
@@ -231,7 +237,7 @@ table.hist td.n{text-align:center;font-weight:700}
       var hol = {}; [a, w].forEach(function(v){ if (v && v.holidays_skipped) Object.keys(v.holidays_skipped).forEach(function(k){ hol[k] = v.holidays_skipped[k]; }); });
       var holTxt = Object.keys(hol).sort().map(function(k){ return '<span title="' + esc(hol[k]) + '">' + esc(nice(k).replace(/, \d{4}$/,"")) + "</span>"; }).join(", ");
       var tr = document.createElement("tr");
-      tr.innerHTML = "<td>" + esc(nice(meetingDate(f), true)) + "</td><td>" + esc(x.body) + "</td><td>" + esc(f.session || "") + (f.emergency_cited ? "<br><small>emergency wording in agenda</small>" : "") + ((f.flags || []).length ? "<br><small>mentions: " + esc(f.flags.join(", ")) + "</small>" : "") + "</td>" +
+      tr.innerHTML = "<td>" + esc(nice(meetingDate(f), true)) + "</td><td>" + esc(x.body) + "</td><td>" + esc(f.session || "") + (isCxl(x) ? "<br><small><b>CANCELLED</b></small>" : "") + (f.emergency_cited ? "<br><small>emergency wording in agenda</small>" : "") + ((f.flags || []).length ? "<br><small>mentions: " + esc(f.flags.join(", ")) + "</small>" : "") + "</td>" +
         "<td>" + (pst ? esc(nice(pst.date)) + (pst.seen ? "<br><small>first seen by us</small>" : "") : "not found") + "</td><td>" + (wd ? esc(nice(wd)) + "<br><small>" + esc(clock(wd)) + "</small>" : "") + "</td>" +
         '<td class="n">' + (a ? a.count : "–") + '</td><td class="n">' + (w ? w.count : "–") + "</td><td>" + holTxt + "</td>" +
         '<td><a href="' + esc(x.url) + '">Agenda</a>' + "</td>";
@@ -250,7 +256,7 @@ table.hist td.n{text-align:center;font-weight:700}
   function card(x, soon){
     var f = x.facts, c = counts(f), pst = posted(f), wd = webDate(f);
     var a = c.a, w = c.w, s = c.s;
-    var li = document.createElement("li"); if (soon) li.className = "soon";
+    var li = document.createElement("li"); if (soon) li.className = "soon"; if (isCxl(x)) li.className += " is-cxl";
     var mt = meetingTime(f);
     var html = "<h3>" + esc(nice(meetingDate(f), true)) + (mt ? ", " + esc(mt) : "") + '<span class="kind">' + esc(f.session ? f.session + " session" : "") + "</span></h3>" +
       "<dl><dt>Body</dt><dd>" + esc(x.body) + "</dd>" +
@@ -261,6 +267,7 @@ table.hist td.n{text-align:center;font-weight:700}
     var ks = Object.keys(skipped);
     if (ks.length) html += '<span class="note">Skipped as closed: ' + ks.map(function(k){ return esc(nice(k, true)) + " (" + esc(skipped[k]) + ")"; }).join("; ") + "</span>";
     if (f.emergency_cited) html += '<span class="note">This agenda includes emergency wording. Emergency meetings follow a different notice rule (Gov\'t Code 551.045).</span>';
+    html += cancelHtml(x);
     html += flagsHtml(f);
     html += '<div class="links"><a href="' + esc(x.url) + '">Open the agenda</a>' + "</div>";
     li.innerHTML = html;
