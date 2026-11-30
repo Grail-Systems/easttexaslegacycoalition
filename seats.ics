@@ -1,0 +1,92 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//East Texas Legacy Coalition//Seat calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Local seats: filing and election dates
+X-WR-CALDESC:Filing windows and election days for local seats in East Texas
+ . Nonpartisan. easttexaslegacycoalition.org/seats-calendar
+X-WR-TIMEZONE:America/Chicago
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:590f4e23bc5d8091@easttexaslegacycoalition.org
+DTSTAMP:20261124T120000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Filing opens: Lufkin City Council
+DESCRIPTION:Seats: Mayor\, Ward 2 and Ward 4. Last day to file Fri. Feb. 12
+ \, 2027\, 5 PM. How to file: City Secretary\, (936) 633-0244\; file Form C
+ TA first. Packets posted after Council calls the election (first January m
+ eeting).
+URL:https://easttexaslegacycoalition.org/seats-calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:549e54307e1ee7b5@easttexaslegacycoalition.org
+DTSTAMP:20261124T120000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Last day to file: Lufkin City Council
+DESCRIPTION:Seats: Mayor\, Ward 2 and Ward 4. Deadline 5 PM. How to file: C
+ ity Secretary\, (936) 633-0244\; file Form CTA first. Packets posted after
+  Council calls the election (first January meeting).
+URL:https://easttexaslegacycoalition.org/seats-calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:4756703c222af299@easttexaslegacycoalition.org
+DTSTAMP:20261124T120000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Election day: Lufkin City Council
+DESCRIPTION:On the ballot: Mayor\, Ward 2 and Ward 4.
+URL:https://easttexaslegacycoalition.org/seats-calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:b1d8a2990bf75ddd@easttexaslegacycoalition.org
+DTSTAMP:20261124T120000Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271114
+SUMMARY:Filing opens: Angelina County offices
+DESCRIPTION:Seats: Commissioner\, Precinct 1\; Commissioner\, Precinct 3\; 
+ Constable\, Precinct 1\; Constable\, Precinct 2\; Constable\, Precinct 3\;
+  Constable\, Precinct 4\; Sheriff\; County Attorney\; District Attorney\, 
+ 159th District\; and Tax Assessor-Collector. Last day to file Mon. Dec. 13
+ \, 2027\, 6 PM. How to file: File Form CTA with county clerk/elections adm
+ in first\; then party primary filing with county chair\, or independent de
+ claration of intent with county judge. 606 E. Lufkin Ave.
+URL:https://easttexaslegacycoalition.org/seats-calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:5e42944c287753fb@easttexaslegacycoalition.org
+DTSTAMP:20261124T120000Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271214
+SUMMARY:Last day to file: Angelina County offices
+DESCRIPTION:Seats: Commissioner\, Precinct 1\; Commissioner\, Precinct 3\; 
+ Constable\, Precinct 1\; Constable\, Precinct 2\; Constable\, Precinct 3\;
+  Constable\, Precinct 4\; Sheriff\; County Attorney\; District Attorney\, 
+ 159th District\; and Tax Assessor-Collector. Deadline 6 PM. How to file: F
+ ile Form CTA with county clerk/elections admin first\; then party primary 
+ filing with county chair\, or independent declaration of intent with count
+ y judge. 606 E. Lufkin Ave.
+URL:https://easttexaslegacycoalition.org/seats-calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:a1a7996fae910a83@easttexaslegacycoalition.org
+DTSTAMP:20261124T120000Z
+DTSTART;VALUE=DATE:20281107
+DTEND;VALUE=DATE:20281108
+SUMMARY:Election day: Angelina County offices
+DESCRIPTION:On the ballot: Commissioner\, Precinct 1\; Commissioner\, Preci
+ nct 3\; Constable\, Precinct 1\; Constable\, Precinct 2\; Constable\, Prec
+ inct 3\; Constable\, Precinct 4\; Sheriff\; County Attorney\; District Att
+ orney\, 159th District\; and Tax Assessor-Collector.
+URL:https://easttexaslegacycoalition.org/seats-calendar.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
