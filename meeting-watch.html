@@ -48,6 +48,11 @@ table.hist td.n{text-align:center;font-weight:700}
 .signup button{margin-top:.9rem;padding:.8rem 1.4rem;border:0;border-radius:999px;font-weight:700;background:var(--green-mid);color:var(--paper);font:inherit;cursor:pointer}
 .signup .hp{position:absolute;left:-9999px}
 .signup .msg{margin-top:.7rem;font-weight:600}
+.signup fieldset{border:0;padding:0;margin:.9rem 0 0}
+.signup legend{font-weight:600;padding:0;margin-bottom:.35rem}
+.signup .pick{display:flex;gap:.55rem;align-items:flex-start;font-weight:400;margin:.4rem 0}
+.signup .pick input{margin-top:.3rem;width:1.1rem;height:1.1rem;flex:none}
+.signup .pick small{display:block;color:var(--muted,#555)}
 .src{color:var(--dim);font-size:.9rem}
 </style>
 </head>
@@ -74,7 +79,7 @@ table.hist td.n{text-align:center;font-weight:700}
 
 <section class="chapter" id="alerts">
   <h2>Get an email when a meeting is posted</h2>
-  <p>We'll email you when a new agenda goes up, with the meeting date, the date it was posted and a link to the agenda. Nothing else, and you can leave any time.</p>
+  <p>Pick the kinds of meetings you care about. We'll email you when a new agenda goes up for one of them, with the meeting date, the date it was posted and a link to the agenda. Nothing else, and you can leave any time.</p>
   <div class="signup" id="signup"></div>
 </section>
 
@@ -137,14 +142,24 @@ table.hist td.n{text-align:center;font-weight:700}
   function listDays(a){ return (a || []).map(function(x){ return nice(x).replace(/, \d{4}$/,""); }).join(", "); }
 
   // Sign-up box
+  var PICKS = [[3, "Every meeting we watch", ""],
+    [4, "County commissioners courts", "Angelina and Nacogdoches counties"],
+    [5, "City councils", "Lufkin, Hudson, Diboll and Burke"],
+    [6, "Water boards", "Pineywoods Groundwater Conservation District, Angelina & Neches River Authority"],
+    [7, "School boards", "Nine school boards across both counties"],
+    [8, "Other local boards", "Angelina College, appraisal district, health district, airport"]];
   var box = document.getElementById("signup");
   if (ALERT_FORM) {
     box.innerHTML = '<form id="f" method="post" action="' + esc(ALERT_FORM) + '">' +
       '<label for="em">Your email</label><input id="em" name="EMAIL" type="email" autocomplete="email" required>' +
       '<input class="hp" name="email_address_check" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<input type="hidden" name="locale" value="en">' +
+      '<fieldset><legend>Which meetings? Pick any.</legend>' + PICKS.map(function(x){ return '<label class="pick"><input type="checkbox" name="lists_25[]" value="' + x[0] + '"' + (x[0] === 3 ? ' id="all"' : '') + '><span>' + esc(x[1]) + (x[2] ? '<small>' + esc(x[2]) + '</small>' : '') + '</span></label>'; }).join("") + '</fieldset>' +
       '<button type="submit">Email me new meetings</button><p class="msg" id="msg" role="status"></p>' +
       '<p class="src">We\'ll send you one email to confirm. Click the link in it and you\'re signed up. After that we only write when a new meeting is posted, and you can unsubscribe any time.</p></form>';
+    document.getElementById("f").addEventListener("submit", function(e){
+      if (!box.querySelector('input[name="lists_25[]"]:checked')) { e.preventDefault(); document.getElementById("msg").textContent = "Pick at least one kind of meeting."; }
+    });
   } else {
     box.innerHTML = '<p><b>Email alerts are being set up now.</b> Until they open, this page updates every hour on its own. Bookmark it, or join the coalition on <a href="https://www.facebook.com/groups/1249053690274921">Facebook</a> and we\'ll post when alerts go live.</p>';
   }
