@@ -162,8 +162,8 @@ table.hist td.n{text-align:center;font-weight:700}
   if (ALERT_FORM) {
     box.innerHTML = '<form id="f" method="post" action="' + esc(ALERT_FORM) + '">' +
       '<label for="em">Your email</label><input id="em" name="EMAIL" type="email" autocomplete="email" required>' +
-      '<input class="hp" name="email_address_check" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<input type="hidden" name="locale" value="en">' +
+      '<input type="hidden" name="html_type" value="simple">' +
       '<fieldset><legend>Which meetings? Pick any.</legend>' + PICKS.map(function(x){ return '<label class="pick"><input type="checkbox" name="lists_25[]" value="' + x[0] + '"' + (x[0] === 3 ? ' id="all"' : '') + '><span>' + esc(x[1]) + (x[2] ? '<small>' + esc(x[2]) + '</small>' : '') + '</span></label>'; }).join("") + '</fieldset>' +
       '<button type="submit">Email me new meetings</button><p class="msg" id="msg" role="status"></p>' +
       '<p class="src">We\'ll send you one email to confirm. Click the link in it and you\'re signed up. After that we only write when a new meeting is posted, and you can unsubscribe any time.</p></form>';
