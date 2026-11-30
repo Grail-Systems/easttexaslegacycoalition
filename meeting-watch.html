@@ -34,6 +34,9 @@
 .mtg .links{margin-top:.6rem;font-size:.95rem}
 .mtg .links a{margin-right:1rem}
 .mtg .note{display:block;color:var(--dim);font-size:.9rem;margin-top:.4rem}
+.calsub{border:1px solid var(--line,#3b5546);border-radius:10px;padding:.9rem 1rem;margin:1rem 0}
+.calbtns{display:flex;flex-wrap:wrap;gap:.5rem}
+.calbtn{display:inline-block;padding:.45rem .9rem;border-radius:8px;background:var(--green-mid,#3d5a48);color:#fff;font-weight:700;text-decoration:none}
 .flags{margin:.5rem 0 0;display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
 .flags b{font-size:.85rem;margin-right:.2rem}
 .flag{display:inline-block;font-size:.8rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;background:#e9c46a;color:#1b2a22}
@@ -72,6 +75,7 @@ table.hist td.n{text-align:center;font-weight:700}
   <h2>Coming up</h2>
   <div id="status" class="status" role="status">Loading the latest check…</div>
   <ul class="mtg" id="upcoming"></ul>
+  <div id="calsub" class="calsub"><p><b>Put every meeting on your calendar.</b> Subscribe once and new meetings show up on their own, with the agenda link inside.</p><p class="calbtns"><a class="calbtn" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fraw.githubusercontent.com%2FGrail-Systems%2Fcarrizo_wilcox_aquifer%2Fmain%2Ffrontend%2Fmeeting_watch%2Fmeetings.ics">Google Calendar</a> <a class="calbtn" href="webcal://raw.githubusercontent.com/Grail-Systems/carrizo_wilcox_aquifer/main/frontend/meeting_watch/meetings.ics">iPhone or Mac</a> <a class="calbtn" href="https://outlook.live.com/calendar/0/addfromweb?url=https%3A%2F%2Fraw.githubusercontent.com%2FGrail-Systems%2Fcarrizo_wilcox_aquifer%2Fmain%2Ffrontend%2Fmeeting_watch%2Fmeetings.ics&amp;name=Meeting%20Watch">Outlook</a> <a class="calbtn" href="https://raw.githubusercontent.com/Grail-Systems/carrizo_wilcox_aquifer/main/frontend/meeting_watch/meetings.ics" download="meeting-watch.ics">Download the file</a></p><p class="src">Calendar apps refresh on their own schedule, often every few hours to once a day. For the newest posting, this page and the email alerts are faster.</p></div>
 </section>
 
 <section class="chapter" id="who">
@@ -168,7 +172,7 @@ table.hist td.n{text-align:center;font-weight:700}
     box.innerHTML = '<p><b>Email alerts are being set up now.</b> Until they open, this page updates every hour on its own. Bookmark it, or join the coalition on <a href="https://www.facebook.com/groups/1249053690274921">Facebook</a> and we\'ll post when alerts go live.</p>';
   }
 
-  var bodyFilter = "", topicFilter = "";
+  var bodyFilter = "", topicFilter = "", latestBy = {};
   function hasTopic(x){ return !topicFilter || (x.facts.flags || []).indexOf(topicFilter) >= 0; }
   function flagsHtml(f){ return (f.flags && f.flags.length) ? '<div class="flags"><b>Agenda mentions:</b>' + f.flags.map(function(g){ return '<span class="flag">' + esc(g) + "</span>"; }).join("") + "</div>" : ""; }
   var lastArgs = null;
@@ -179,15 +183,17 @@ table.hist td.n{text-align:center;font-weight:700}
       (sources.counties[cid].sources || []).forEach(function(s){
         if (s.enabled === false) return;
         var h = health && health.sources ? health.sources[s.id] : null;
-        var state = !h ? "waiting for its first check" : (h.ok ? (s.optional ? "new: being tuned" : "checked every hour") : (s.optional ? "new: still being tuned" : "didn't answer on the last check"));
+        var state = !h ? "waiting for its first check" : (h.ok ? "checked every hour" : "didn't answer on the last check; we keep trying");
+        var lt = latestBy[s.body];
         var li = document.createElement("li");
-        li.innerHTML = "<h3>" + esc(s.body) + '<span class="kind">' + esc(state) + "</span></h3>" + (s.notes ? '<span class="note">' + esc(s.notes) + "</span>" : "");
+        li.innerHTML = "<h3>" + esc(s.body) + '<span class="kind">' + esc(state) + "</span></h3>" + (lt ? '<span class="note">Latest agenda on file: ' + esc(nice(lt, true)) + " meeting</span>" : '<span class="note">No agenda on file yet</span>') + (s.notes ? '<span class="note">' + esc(s.notes) + "</span>" : "");
         ul.appendChild(li);
       });
     });
   }
   function render(data, health){
     lastArgs = [data, health];
+    Object.keys(data.documents || {}).forEach(function(k){ var x = data.documents[k], md = x.facts ? meetingDate(x.facts) : ""; if (md && (!latestBy[x.body] || md > latestBy[x.body])) latestBy[x.body] = md; });
     var docs = Object.keys(data.documents || {}).map(function(k){ return data.documents[k]; })
       .filter(function(x){ return x.facts && meetingDate(x.facts); });
     docs.sort(function(a,b){ return meetingDate(b.facts).localeCompare(meetingDate(a.facts)) || (b.url||"").localeCompare(a.url||""); });
