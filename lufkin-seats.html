@@ -66,6 +66,42 @@ footer a{color:var(--leaf)}
 
 <main>
 
+<div class="sa-box" id="seat-alerts">
+<style>
+.sa-box{background:#1f3d2e;color:#fff;border-radius:14px;padding:22px;margin:22px 0;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.sa-box h3{margin:0 0 6px;font-size:23px;color:#fff} .sa-box p{margin:0 0 12px;color:#e9efe9}
+.sa-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.sa-chip input{position:absolute;opacity:0;width:1px;height:1px}
+.sa-chip span{display:inline-block;font-family:system-ui,sans-serif;font-size:15px;padding:8px 13px;border-radius:999px;border:2px solid #8fe3a4;color:#fff;cursor:pointer}
+.sa-chip input:checked+span{background:#8fe3a4;color:#1f3d2e;font-weight:700}
+.sa-chip input:focus-visible+span{outline:3px solid #fff}
+.sa-row{display:flex;flex-wrap:wrap;gap:8px}
+.sa-row input[type=email]{flex:1 1 220px;font-size:17px;padding:11px 12px;border-radius:8px;border:0}
+.sa-row button{font-family:system-ui,sans-serif;font-size:17px;font-weight:700;padding:11px 18px;border-radius:8px;border:0;background:#8a3b12;color:#fff;cursor:pointer}
+.sa-note{font-family:system-ui,sans-serif;font-size:14px;color:#c9d6cc;margin:10px 0 0} .sa-msg{font-family:system-ui,sans-serif;font-weight:700;margin:10px 0 0;color:#8fe3a4}
+.sa-hp{position:absolute;left:-9999px}
+</style>
+<h3>🔔 Get a heads-up when your seat opens</h3>
+<p>Tap the seats you care about. We'll email you what the job takes and the training you'd get, then remind you before filing opens and closes. Free. You can stop anytime.</p>
+<form id="sa-form" novalidate>
+<div class="sa-chips" role="group" aria-label="Get a heads-up when your seat opens"><label class="sa-chip"><input type="checkbox" name="g" value="lufkin_council" checked><span>Lufkin City Council</span></label><label class="sa-chip"><input type="checkbox" name="g" value="city_boards"><span>Lufkin City boards</span></label><label class="sa-chip"><input type="checkbox" name="g" value="pineywoods"><span>Lufkin's groundwater seat</span></label><label class="sa-chip"><input type="checkbox" name="g" value="county_2028"><span>County seats (2028)</span></label><label class="sa-chip"><input type="checkbox" name="g" value="county_2030"><span>County seats (2030)</span></label><label class="sa-chip"><input type="checkbox" name="g" value="schools_water"><span>School &amp; water boards</span></label></div>
+<div class="sa-row"><label class="sa-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
+<button type="submit">Send me Seat Alerts</button></div>
+<p class="sa-note">We'll send one email to confirm. Click it and you're in.</p><p class="sa-msg" id="sa-msg" role="status"></p>
+</form>
+<script>
+(function(){var U="https://seat-alerts-signup.zion-auto-glass.workers.dev",L="en",f=document.getElementById("sa-form"),m=document.getElementById("sa-msg");
+var T={ok:"Almost done! Check your email and click the confirm link.",ok2:"You're signed up. Watch your email.",e1:"Please enter a good email address.",e2:"Please pick at least one seat.",e3:"Something went wrong. Please try again, or email hello@easttexaslegacycoalition.org."};
+f.addEventListener("submit",function(ev){ev.preventDefault();var em=f.email.value.trim(),gs=[].slice.call(f.querySelectorAll("input[name=g]:checked")).map(function(x){return x.value});
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.textContent=T.e1;return} if(!gs.length){m.textContent=T.e2;return}
+var btn=f.querySelector("button");btn.disabled=true;
+fetch(U,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:em,groups:gs,lang:L,website:f.website.value})})
+.then(function(r){return r.json()}).then(function(d){m.textContent=d.ok?(d.confirm===false?T.ok2:T.ok):T.e3;if(d.ok)f.email.value="";btn.disabled=false})
+.catch(function(){m.textContent=T.e3;btn.disabled=false});});})();
+</script>
+</div>
+
 <div class="callout">
 <h3>You don't have to know everything.</h3>
 <p style="margin:0 0 10px">Nobody walks in knowing it all. Here's what you need to know going in:</p>
