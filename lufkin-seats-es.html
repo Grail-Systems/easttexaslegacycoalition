@@ -65,6 +65,42 @@ footer a{color:var(--leaf)}
 
 <main>
 
+<div class="sa-box" id="seat-alerts">
+<style>
+.sa-box{background:#1f3d2e;color:#fff;border-radius:14px;padding:22px;margin:22px 0;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.sa-box h3{margin:0 0 6px;font-size:23px;color:#fff} .sa-box p{margin:0 0 12px;color:#e9efe9}
+.sa-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.sa-chip input{position:absolute;opacity:0;width:1px;height:1px}
+.sa-chip span{display:inline-block;font-family:system-ui,sans-serif;font-size:15px;padding:8px 13px;border-radius:999px;border:2px solid #8fe3a4;color:#fff;cursor:pointer}
+.sa-chip input:checked+span{background:#8fe3a4;color:#1f3d2e;font-weight:700}
+.sa-chip input:focus-visible+span{outline:3px solid #fff}
+.sa-row{display:flex;flex-wrap:wrap;gap:8px}
+.sa-row input[type=email]{flex:1 1 220px;font-size:17px;padding:11px 12px;border-radius:8px;border:0}
+.sa-row button{font-family:system-ui,sans-serif;font-size:17px;font-weight:700;padding:11px 18px;border-radius:8px;border:0;background:#8a3b12;color:#fff;cursor:pointer}
+.sa-note{font-family:system-ui,sans-serif;font-size:14px;color:#c9d6cc;margin:10px 0 0} .sa-msg{font-family:system-ui,sans-serif;font-weight:700;margin:10px 0 0;color:#8fe3a4}
+.sa-hp{position:absolute;left:-9999px}
+</style>
+<h3>🔔 Reciba un aviso cuando se abra su puesto</h3>
+<p>Toque los puestos que le interesan. Le enviaremos qué requiere el cargo y la capacitación que recibiría, y le recordaremos antes de que abra y cierre la inscripción. Gratis. Puede cancelar cuando quiera.</p>
+<form id="sa-form" novalidate>
+<div class="sa-chips" role="group" aria-label="Reciba un aviso cuando se abra su puesto"><label class="sa-chip"><input type="checkbox" name="g" value="lufkin_council" checked><span>Concejo Municipal de Lufkin</span></label><label class="sa-chip"><input type="checkbox" name="g" value="city_boards"><span>Juntas de la Ciudad</span></label><label class="sa-chip"><input type="checkbox" name="g" value="pineywoods"><span>Puesto de aguas subterráneas</span></label><label class="sa-chip"><input type="checkbox" name="g" value="county_2028"><span>Condado (2028)</span></label><label class="sa-chip"><input type="checkbox" name="g" value="county_2030"><span>Condado (2030)</span></label><label class="sa-chip"><input type="checkbox" name="g" value="schools_water"><span>Juntas escolares y de agua</span></label></div>
+<div class="sa-row"><label class="sa-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<input type="email" name="email" placeholder="Su correo electrónico" aria-label="Su correo electrónico" autocomplete="email" required>
+<button type="submit">Quiero recibir avisos</button></div>
+<p class="sa-note">Le enviaremos un correo para confirmar. Haga clic y listo.</p><p class="sa-msg" id="sa-msg" role="status"></p>
+</form>
+<script>
+(function(){var U="https://seat-alerts-signup.zion-auto-glass.workers.dev",L="es",f=document.getElementById("sa-form"),m=document.getElementById("sa-msg");
+var T={ok:"¡Casi listo! Revise su correo y haga clic en el enlace para confirmar.",ok2:"Ya está inscrito. Esté atento a su correo.",e1:"Escriba un correo electrónico válido.",e2:"Escoja por lo menos un puesto.",e3:"Algo salió mal. Intente de nuevo, o escriba a hello@easttexaslegacycoalition.org."};
+f.addEventListener("submit",function(ev){ev.preventDefault();var em=f.email.value.trim(),gs=[].slice.call(f.querySelectorAll("input[name=g]:checked")).map(function(x){return x.value});
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.textContent=T.e1;return} if(!gs.length){m.textContent=T.e2;return}
+var btn=f.querySelector("button");btn.disabled=true;
+fetch(U,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:em,groups:gs,lang:L,website:f.website.value})})
+.then(function(r){return r.json()}).then(function(d){m.textContent=d.ok?(d.confirm===false?T.ok2:T.ok):T.e3;if(d.ok)f.email.value="";btn.disabled=false})
+.catch(function(){m.textContent=T.e3;btn.disabled=false});});})();
+</script>
+</div>
+
 <div class="callout">
 <h3>No tiene que saberlo todo.</h3>
 <p style="margin:0 0 10px">Nadie llega sabiéndolo todo. Esto es lo que necesita saber de antemano:</p>
