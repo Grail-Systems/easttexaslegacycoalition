@@ -145,6 +145,7 @@ table.hist td.n{text-align:center;font-weight:700}
   function clock(iso){ if(!iso || iso.length < 16) return ""; var h = +iso.slice(11,13), m = iso.slice(14,16); var ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + m + " " + ap; }
   function todayCT(){ try { return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago"}).format(new Date()); } catch(e){ return new Date().toISOString().slice(0,10); } }
   function meetingDate(f){ return (f.meeting_printed || f.meeting_date || f.meeting_date_in_file_name || (f.meeting_read && f.meeting_read.date) || "").slice(0,10); }
+  function isQ(x){ return /potential quorum/i.test(x.url || ""); }
   function meetingTime(f){ if (f.meeting_printed) return clock(f.meeting_printed); var t = (f.meeting_listed && f.meeting_listed.time) || (f.meeting_read && !f.meeting_read.note && f.meeting_read.time); if (!t) return ""; var h = +t.slice(0,2); return (h % 12 || 12) + ":" + t.slice(3,5) + (h >= 12 ? " PM" : " AM"); }
   function posted(f){ if (f.clerk_stamp && f.clerk_stamp.date) return {date: f.clerk_stamp.date, label: "Clerk's filed stamp"}; if (f.posting_certified) return {date: f.posting_certified.date, time: f.posting_certified.time, label: "Notice says it was posted"}; if (f.first_seen) return {date: f.first_seen.slice(0,10), time: f.first_seen.length >= 16 ? f.first_seen.slice(11,16) : null, label: "First seen by Meeting Watch", seen: true}; return null; }
   function counts(f){ var b = f.business_days_before_meeting || {}; return {a: b.from_clerk_stamp || b.from_posting_certified || null, w: b.from_website_file_date || b.from_link_timestamp || null, s: b.from_first_seen_by_us || null}; }
@@ -237,10 +238,10 @@ table.hist td.n{text-align:center;font-weight:700}
       var hol = {}; [a, w].forEach(function(v){ if (v && v.holidays_skipped) Object.keys(v.holidays_skipped).forEach(function(k){ hol[k] = v.holidays_skipped[k]; }); });
       var holTxt = Object.keys(hol).sort().map(function(k){ return '<span title="' + esc(hol[k]) + '">' + esc(nice(k).replace(/, \d{4}$/,"")) + "</span>"; }).join(", ");
       var tr = document.createElement("tr");
-      tr.innerHTML = "<td>" + esc(nice(meetingDate(f), true)) + "</td><td>" + esc(x.body) + "</td><td>" + esc(f.session || "") + (isCxl(x) ? "<br><small><b>CANCELLED</b></small>" : "") + (f.emergency_cited ? "<br><small>emergency wording in agenda</small>" : "") + ((f.flags || []).length ? "<br><small>mentions: " + esc(f.flags.join(", ")) + "</small>" : "") + "</td>" +
+      tr.innerHTML = "<td>" + esc(nice(meetingDate(f), true)) + "</td><td>" + esc(x.body) + (isQ(x) ? "<br><small>quorum notice, not a meeting</small>" : "") + "</td><td>" + esc(f.session || "") + (isCxl(x) ? "<br><small><b>CANCELLED</b></small>" : "") + (f.emergency_cited ? "<br><small>emergency wording in agenda</small>" : "") + ((f.flags || []).length ? "<br><small>mentions: " + esc(f.flags.join(", ")) + "</small>" : "") + "</td>" +
         "<td>" + (pst ? esc(nice(pst.date)) + (pst.seen ? "<br><small>first seen by us</small>" : "") : "not found") + "</td><td>" + (wd ? esc(nice(wd)) + "<br><small>" + esc(clock(wd)) + "</small>" : "") + "</td>" +
         '<td class="n">' + (a ? a.count : "–") + '</td><td class="n">' + (w ? w.count : "–") + "</td><td>" + holTxt + "</td>" +
-        '<td><a href="' + esc(x.url) + '">Agenda</a>' + "</td>";
+        '<td><a href="' + esc(x.url) + '">' + (isQ(x) ? "Notice" : "Agenda") + '</a>' + "</td>";
       tb.appendChild(tr);
     });
     var t = document.getElementById("tally");
@@ -259,7 +260,7 @@ table.hist td.n{text-align:center;font-weight:700}
     var li = document.createElement("li"); if (soon) li.className = "soon"; if (isCxl(x)) li.className += " is-cxl";
     var mt = meetingTime(f);
     var html = "<h3>" + esc(nice(meetingDate(f), true)) + (mt ? ", " + esc(mt) : "") + '<span class="kind">' + esc(f.session ? f.session + " session" : "") + "</span></h3>" +
-      "<dl><dt>Body</dt><dd>" + esc(x.body) + "</dd>" +
+      "<dl><dt>Body</dt><dd>" + esc(x.body) + (isQ(x) ? "<br><small>Notice of Potential Quorum: members may attend another event. Not a meeting of this body.</small>" : "") + "</dd>" +
       "<dt>" + (pst ? esc(pst.label) : "Posted") + "</dt><dd>" + (pst ? esc(nice(pst.date, true)) + (pst.time ? ", " + esc(meetingTime({meeting_read:{time:pst.time}})) : "") + (pst.seen ? '<br><small>The notice doesn\'t say when it was posted, so this is the latest it could have gone up.</small>' : "") : "Not printed on the online notice") + "</dd>" +
       (wd ? "<dt>Web file date</dt><dd>" + esc(nice(wd, true)) + ", " + esc(clock(wd)) + "</dd>" : "") +
       "<dt>Business days between</dt><dd>" + (a ? '<span class="days">' + a.count + "</span> (" + (a.counted.length ? esc(listDays(a.counted)) : "none") + ")" : (w ? '<span class="days">' + w.count + "</span> by the web file date (" + esc(listDays(w.counted)) + ")" : (s ? '<span class="days">' + s.count + "</span> at most, counting from the day we first saw it (" + (s.counted.length ? esc(listDays(s.counted)) : "none") + ")" : "can't be counted without a posted date"))) + "</dd></dl>";
@@ -269,7 +270,7 @@ table.hist td.n{text-align:center;font-weight:700}
     if (f.emergency_cited) html += '<span class="note">This agenda includes emergency wording. Emergency meetings follow a different notice rule (Gov\'t Code 551.045).</span>';
     html += cancelHtml(x);
     html += flagsHtml(f);
-    html += '<div class="links"><a href="' + esc(x.url) + '">Open the agenda</a>' + "</div>";
+    html += '<div class="links"><a href="' + esc(x.url) + '">' + (isQ(x) ? "Open the notice" : "Open the agenda") + '</a>' + "</div>";
     li.innerHTML = html;
     return li;
   }
