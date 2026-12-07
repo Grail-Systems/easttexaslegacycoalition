@@ -1,0 +1,8 @@
+/* One menu for every East Texas Legacy Coalition page */
+.etlc-nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1.2rem;padding:calc(.7rem + env(safe-area-inset-top,0px)) 1.1rem .7rem;background:#1f3d2e;color:#f4efe2;font:600 .95rem/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;position:relative;z-index:30;text-align:left}
+.etlc-nav a{color:#f4efe2;text-decoration:none}
+.etlc-nav a:hover,.etlc-nav a:focus{text-decoration:underline}
+.etlc-nav .etlc-home{font-weight:800;margin-right:auto}
+.etlc-nav .etlc-links{display:flex;flex-wrap:wrap;gap:.3rem 1rem}
+.etlc-nav .etlc-her{font-weight:500;opacity:.9}
+@media print{.etlc-nav{display:none}}

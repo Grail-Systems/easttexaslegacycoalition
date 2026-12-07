@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://easttexaslegacycoalition.org/</loc></url>
-  <url><loc>https://easttexaslegacycoalition.org/water-record</loc></url>
   <url><loc>https://easttexaslegacycoalition.org/water-history</loc></url>
   <url><loc>https://easttexaslegacycoalition.org/good-water</loc></url>
   <url><loc>https://easttexaslegacycoalition.org/drawdown</loc></url>
-  <url><loc>https://easttexaslegacycoalition.org/who-decides</loc></url>
   <url><loc>https://easttexaslegacycoalition.org/your-say</loc></url>
   <url><loc>https://easttexaslegacycoalition.org/projects</loc></url>
   <url><loc>https://easttexaslegacycoalition.org/mill-creek</loc></url>
@@ -24,4 +22,9 @@
   <url><loc>https://easttexaslegacycoalition.org/records</loc></url>
   <url><loc>https://easttexaslegacycoalition.org/pineywoods-rules-facts</loc></url>
   <url><loc>https://easttexaslegacycoalition.org/landowners</loc></url>
+  <url><loc>https://easttexaslegacycoalition.org/our-work</loc></url>
+  <url><loc>https://easttexaslegacycoalition.org/arcturus</loc></url>
+  <url><loc>https://easttexaslegacycoalition.org/seats-calendar</loc></url>
+  <url><loc>https://easttexaslegacycoalition.org/lufkin-seats-es</loc></url>
+  <url><loc>https://easttexaslegacycoalition.org/angelina-county-seats-es</loc></url>
 </urlset>
