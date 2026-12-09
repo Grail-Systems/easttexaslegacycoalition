@@ -42,7 +42,7 @@ section{padding:4.5rem 0}
 /* hero */
 .hero{min-height:92vh;display:flex;align-items:flex-end;color:#fff;
   background:linear-gradient(to bottom,rgba(0,0,0,.2),rgba(0,0,0,.35) 40%,rgba(10,30,20,.92)),
-  url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1920&q=80') center/cover no-repeat}
+  url('/img/home-woods.jpg') center/cover no-repeat}
 .hero .wrap{padding-top:3rem;padding-bottom:4rem;width:100%}
 .hero .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#86EFAC;border:1px solid rgba(134,239,172,.45);padding:.3rem .8rem;border-radius:999px;margin-bottom:1.2rem}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.05;max-width:14ch;margin-bottom:1.3rem;text-shadow:0 2px 14px rgba(0,0,0,.35)}
@@ -136,19 +136,56 @@ footer .small{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,2
 .words{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.6rem 2rem;max-width:960px}
 .words dt{font-weight:700;color:var(--green-mid);margin-top:.6rem}
 .words dd{color:var(--ink)}
+
+/* Dec. 2026 design pass: structure, reading comfort, access */
+:root{--tint:#F1F3EE}
+@media (prefers-color-scheme: dark){:root{--tint:#131D17}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.tool,.float-help{transition:none}}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#1B4332;font-weight:700;padding:.8rem 1.1rem;z-index:100;border-radius:0 0 6px 0}
+.skip:focus{left:0}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #F59E0B;outline-offset:2px;border-radius:3px}
+section{padding:3.75rem 0;scroll-margin-top:3.2rem}
+section.tint{background:var(--tint)}
+.hero{min-height:min(78vh,700px)}
+.pagenav{position:sticky;top:0;z-index:40;background:#1B4332;box-shadow:0 1px 0 rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.12)}
+.pagenav .wrap{display:flex;gap:.25rem 1.4rem;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font:600 .92rem/1 var(--sans)}
+.pagenav .wrap::-webkit-scrollbar{display:none}
+.pagenav span{color:rgba(255,255,255,.6);font-weight:400}
+.pagenav a{color:#fff;text-decoration:none;padding:.85rem 0;border-bottom:2px solid transparent}
+.pagenav a:hover,.pagenav a:focus-visible{border-bottom-color:#86EFAC}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.path{display:block;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green-mid);border-radius:8px;padding:1.2rem 1.3rem;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.path:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.08)}
+.path b{display:block;font-family:var(--serif);font-size:1.2rem;margin-bottom:.25rem}
+.path span{display:block;font-size:.95rem;color:var(--dim)}
+.path i{display:block;font-style:normal;font-weight:700;color:var(--green-mid);margin-top:.6rem;font-size:.92rem}
+#work .cards{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
+#work .card{padding:1.25rem}
+#work .card p:last-child{line-height:2}
+.src a,.plain a,.steps a,.moved a,.lead a,.fine2 a{display:inline-block;padding:.2rem 0}
+footer li{padding:.28rem 0}
+.help-proof b{font-size:1.9rem}
+details.fold{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 1.3rem}
+details.fold summary{cursor:pointer;font-family:var(--serif);font-size:1.35rem;padding:1.1rem 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::after{content:"+";font-family:var(--sans);font-size:1.5rem;color:var(--green-mid)}
+details.fold[open] summary::after{content:"\2212"}
+details.fold[open]{padding-bottom:1.3rem}
+@media (max-width:700px){section{padding:2.75rem 0}.hero{min-height:auto}.hero .wrap{padding-top:3.5rem;padding-bottom:2.5rem}.btns .btn{flex:1 1 100%;text-align:center}}
 </style>
 <link rel="stylesheet" href="/atlas.css">
 <link rel="stylesheet" href="/etlc-nav.css">
 </head>
 <body>
 <nav class="etlc-nav" aria-label="East Texas Legacy Coalition"><a class="etlc-home" href="/">East Texas Legacy Coalition</a><span class="etlc-links"><a href="/our-work">Our work</a><a href="/powered-land">Powered Land</a><a href="/records">Records</a><a href="/meeting-watch">Meeting Watch</a><a href="/lufkin-seats">Local seats</a><a href="/landowners">Landowners</a><a href="https://grailsystems.io/carrizo_wilcox_aquifer/">The map</a><a href="/press">For reporters</a><a href="/donate">Donate</a><a class="etlc-her" href="https://easttexaslegacy.org/">Our heritage</a></span></nav>
-<div style="background:#1B4332;padding:.55rem 1.5rem;font:600 .95rem/1.4 'Source Sans 3',system-ui,sans-serif"><a href="/" style="color:#86EFAC;text-decoration:none">East Texas Legacy Coalition</a><span style="color:rgba(255,255,255,.6)"> &nbsp;·&nbsp; Water, power and the public record</span></div>
 
+<a class="skip" href="#main">Skip to the main content</a>
+<main id="main">
 <section class="hero">
   <div class="wrap">
     <span class="tag">East Texas Legacy Coalition</span>
     <h1>They want the water. We want it <em>in writing.</em></h1>
-    <p>Data centers, crypto mines and power plants are being proposed above the Carrizo-Wilcox Aquifer, which supplies drinking water across Deep East Texas. We’re a grassroots coalition based in Angelina County. We read the public record, follow the meetings, and publish what we find, with sources.</p>
+    <p>Data centers, crypto mines and power plants are being planned over the Carrizo-Wilcox Aquifer, the source of drinking water across Deep East Texas. We’re a grassroots coalition based in Angelina County. We read the public records, follow the meetings, and publish what we find, with sources.</p>
     <div class="btns">
       <a class="btn solid" href="/meeting-watch">Get meeting alerts by email →</a>
       <a class="btn ghost" href="https://www.facebook.com/groups/1249053690274921/" target="_blank" rel="noopener">Join the Facebook group</a>
@@ -157,7 +194,22 @@ footer .small{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,2
   </div>
 </section>
 
-<section id="work" style="padding-bottom:0">
+<nav class="pagenav" aria-label="On this page"><div class="wrap"><span>On this page</span><a href="#work">Our work</a><a href="#results">Results</a><a href="#basics">The water</a><a href="#coming">The projects</a><a href="#act">What you can do</a><a href="#help">Help</a></div></nav>
+
+<section id="start" class="tint">
+  <div class="wrap">
+    <div class="eyebrow">Start where you are</div>
+    <h2>What brings you here?</h2>
+    <div class="paths">
+      <a class="path" href="/your-say"><b>I live here</b><span>See who decides what, when they meet, and how to speak.</span><i>Where you get a say →</i></a>
+      <a class="path" href="/landowners"><b>I own land</b><span>Sign up for hearing dates and any filing that fits your land.</span><i>Landowner sign-up →</i></a>
+      <a class="path" href="/press"><b>I’m a reporter</b><span>The records, the sources, and how to reach us.</span><i>For reporters →</i></a>
+      <a class="path" href="#help"><b>I want to help</b><span>Join the group, donate, or share this page.</span><i>Ways to help →</i></a>
+    </div>
+  </div>
+</section>
+
+<section id="work">
   <div class="wrap">
     <div class="eyebrow">What we do</div>
     <h2>Five places to start.</h2>
@@ -192,15 +244,30 @@ footer .small{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,2
   </div>
 </section>
 
+<section id="results" class="tint">
+  <div class="wrap">
+    <div class="eyebrow">Results so far</div>
+    <h2>The state changed its plan.</h2>
+    <p class="lead">ETLC was one voice among many. Here’s what has changed since we began speaking up.</p>
+    <ul class="moved">
+      <li><span class="when">May 27, 2026</span>Founder Fawn Zion testifies in Austin on the draft State Water Plan. <a href="https://grailsystems.io/founder">Read her testimony</a>.</li>
+      <li><span class="when">July 23, 2026</span>After more than 1,000 public comments, about 268 of them on data centers and crypto mining, the Water Development Board adopts its plan with new language on data center water use.</li>
+      <li><span class="when">Sept. 21, 2026</span>Governor Abbott orders the TCEQ to halt all permits sought by data centers until ERCOT finishes its audit.</li>
+      <li><span class="when">Oct. 1, 2026</span>The Region I water planning group enters ETLC’s written comment into the record.</li>
+      <li><span class="when">Oct. 9, 2026</span>The City of Lufkin asks the Attorney General for permission to withhold records ETLC requested. We paid the deposit anyway. <a href="/records">Track every request</a>.</li>
+    </ul>
+  </div>
+</section>
+
 <section id="basics">
   <div class="wrap">
     <div class="eyebrow">The basics</div>
     <h2>One aquifer, shared by every well.</h2>
-    <p class="lead">It’s natural to think of the water beneath your property as yours alone. It isn’t separate. A household well, a neighbor’s well and the City of Lufkin’s wells can all draw from the same aquifer, the Carrizo-Wilcox. What a large user withdraws comes out of a supply everyone shares.</p>
+    <p class="lead">It’s easy to think of the water under your land as yours alone. It isn’t. A home well, a neighbor’s well and the City of Lufkin’s wells can all draw from the same aquifer, the Carrizo-Wilcox. What one large user pumps comes out of a supply everyone shares.</p>
     <figure class="straws">
       <svg viewBox="0 0 560 400" role="img" aria-labelledby="strawsT strawsD">
-        <title id="strawsT">Straws in one glass</title>
-        <desc id="strawsD">A simplified cross-section, not to scale. Shallower water-bearing layers sit on top. The Carrizo-Wilcox Aquifer lies underneath. A family well and the City of Lufkin’s 12 wells reach the Carrizo-Wilcox. Three proposed large users are shown as bigger red straws.</desc>
+        <title id="strawsT">Wells in one aquifer</title>
+        <desc id="strawsD">A simplified cross-section, not to scale. Shallower water-bearing layers sit on top. The Carrizo-Wilcox Aquifer lies underneath. A family well and the City of Lufkin’s 12 wells reach the Carrizo-Wilcox. Three proposed large users are shown as wider red lines.</desc>
         <rect x="0" y="62" width="560" height="38" fill="#B7C9A8" opacity=".55"/>
         <rect x="0" y="100" width="560" height="70" fill="#C9B79C" opacity=".55"/>
         <rect x="0" y="170" width="560" height="40" fill="#A8A29E" opacity=".45"/>
@@ -230,34 +297,24 @@ footer .small{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,2
       <figcaption class="src">Simplified drawing, not to scale. Family well depths vary; some reach shallower layers. Shown in red: the proposed large users. Amp Z would buy City water; HyperDataGrid plans to use existing wells on its site; WattBridge requested 1.5 billion gallons a year. Dotted: the layer those wells would reach isn’t public yet. We’ve asked for it in records requests. Sources: City of Lufkin Water Production FAQ (12 wells, Carrizo-Wilcox); USGS Water-Supply Paper 849-A (Yegua water near Lufkin); TWDB Report 372 (2009).</figcaption>
     </figure>
     <div class="plain">
-      <div><h3>It recharges slowly.</h3><p>Rain enters the aquifer where its sands reach the surface, then moves slowly through the formation, about five to eight feet a year in one study the state cites. Some of this water fell as rain more than 25,000 years ago. <a href="/water-history">The water level here has fallen before</a>. <a href="/drawdown">See what one large well would do now</a>.</p><span class="src">Source: TWDB Report 372 (2009), p. 16, citing Pearson and White (1967). Those ages were measured in the Carrizo Sand of South Texas.</span></div>
-      <div><h3>It’s the good water.</h3><p>The City draws its supply from the Carrizo-Wilcox for a reason. Water from the Yegua layer near Lufkin is too highly mineralized for municipal use unless it’s diluted and treated.</p><span class="src">Source: USGS Water-Supply Paper 849-A, Geology and Ground-Water Resources of the Lufkin Area.</span></div>
+      <div><h3>It refills slowly.</h3><p>Rain soaks in where the aquifer’s sand reaches the surface, then moves through the sand underground, about five to eight feet a year in one study the state cites. Some of this water fell as rain more than 25,000 years ago. <a href="/water-history">The water level here has fallen before</a>. <a href="/drawdown">See what one large well would do now</a>.</p><span class="src">Source: TWDB Report 372 (2009), p. 16, citing Pearson and White (1967). Those ages were measured in the Carrizo Sand of South Texas.</span></div>
+      <div><h3>It’s the good water.</h3><p>The City gets its water from the Carrizo-Wilcox for a reason. Water from the Yegua layer near Lufkin has too many minerals for city use unless it’s diluted and treated.</p><span class="src">Source: USGS Water-Supply Paper 849-A, Geology and Ground-Water Resources of the Lufkin Area.</span></div>
       <div><h3>Large users are coming.</h3><p>A data center at the former Southland mill, a second on Ben Dunn Road, and a power company that requested 1.5 billion gallons a year. <a href="#coming">See the three projects</a>.</p></div>
-      <div><h3>Two public bodies decide how much they take.</h3><p>The Pineywoods Groundwater Conservation District permits new wells. The Lufkin City Council decides whether to sell City water. Those are the two points of decision. <a href="#act">Here’s how to be heard</a>.</p></div>
+      <div><h3>Two local governments decide how much they take.</h3><p>The Pineywoods Groundwater Conservation District permits new wells. The Lufkin City Council decides whether to sell City water. Those are the two decisions that matter. <a href="#act">Here’s how to be heard</a>.</p></div>
     </div>
   </div>
 </section>
 
-<section id="listen" style="padding-bottom:0">
-  <div class="wrap">
-    <div class="eyebrow">From the public record</div>
-    <h2>“You own the water rights, which means you own the choice.”</h2>
-    <p class="lead">That statement was made to the Lufkin Planning and Zoning Commission on Feb. 9, 2026. The official minutes record it as “concerns.” We obtained the City’s own recording through a public records request. Listen for yourself.</p>
-    <div class="btns"><a class="btn solid" href="https://grailsystems.io/carrizo_wilcox_aquifer/audio#feb9">Listen to the recordings →</a></div>
-    <span class="src">Source: City of Lufkin meeting recordings and minutes, released to ETLC under request CRR-2026-348.</span>
-  </div>
-</section>
-
-<section id="coming">
+<section id="coming" class="tint">
   <div class="wrap">
     <div class="eyebrow">What’s coming to Lufkin</div>
     <h2>Three projects, one aquifer.</h2>
-    <p class="lead">Every figure here comes from a public record or a published report, and its source is cited directly beneath it. If we can’t document it, we don’t publish it.</p>
+    <p class="lead">Every figure here comes from a public record or a published report, and its source is listed right below it. If we can’t document it, we don’t publish it.</p>
     <div class="cards">
       <div class="card">
         <h3>Amp Z</h3>
         <div class="where">Old Southland Paper Mill, Highway 103 East</div>
-        <p>About 1,041 acres optioned for an AI data center campus. In February 2026 the plan was to grow to 2.1 gigawatts, and the City’s water estimate was about 500 gallons a day, roughly the use of three households.</p>
+        <p>About 1,041 acres optioned for an AI data center campus. In February 2026 the plan was to grow to 2.1 gigawatts, and the City’s water estimate was about 500 gallons a day, about what three households use.</p>
         <p>A Nov. 22 letter from the developer, released by the City on Dec. 1, now describes two buildings with about 600 megawatts of total demand, an on-site natural gas plant of about 743 megawatts, and cooling water of about 350,000 gallons a year after about 1 million gallons to fill each building.</p>
         <p class="kicker">We have follow-up questions.</p>
         <span class="src">Sources: Data Center Dynamics, Feb. 5, 2026; City of Lufkin Data Center FAQ; City of Lufkin release, Dec. 1, 2026, with Amp Z’s letter of Nov. 22, 2026. <a href="/powered-land">Powered Land has the full record →</a></span>
@@ -279,15 +336,15 @@ footer .small{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,2
   </div>
 </section>
 
-<section id="good-water" style="padding-top:0">
+<section id="good-water">
   <div class="wrap">
     <div class="eyebrow">What we’re for</div>
     <h2>Leave the good water for the people.</h2>
-    <p class="lead">We’re not asking anyone to shut anything down. We’re asking that drinking-quality water be reserved for people, and that servers be cooled with lower-grade or reused water. The principle is called fit-for-purpose water, and Texas law already provides the tools.</p>
+    <p class="lead">We’re not asking anyone to shut anything down. We’re asking that drinking-quality water be saved for people, and that servers be cooled with lower-grade or reused water. The idea is called fit-for-purpose water, and Texas law already has the tools.</p>
     <div class="ask">
-      <p><strong>The groundwater district has the authority.</strong> Texas law lets a district adopt different rules for each aquifer, or even each layer of one, inside its boundaries. Pineywoods could hold the Carrizo-Wilcox to tighter limits than the saltier layers.</p>
-      <p><strong>The state has already designated brackish water for heavy use.</strong> Since 2015 the Water Development Board has designated 31 brackish groundwater production zones. None has been added since 2019, and none is in Deep East Texas, so for now the better option is water the City already owns.</p>
-      <p><strong>The City can require it by contract.</strong> The City owns the wells it would sell from. Any water deal can require a data center to cool with reused or lower-grade water. <a href="/good-water">The City already owns river and lake water it bought for industry</a>.</p>
+      <p><strong>The groundwater district has the power to do it.</strong> Texas law lets a district adopt different rules for each aquifer, or even each layer of one, inside its boundaries. Pineywoods could hold the Carrizo-Wilcox to tighter limits than the saltier layers.</p>
+      <p><strong>The state has already mapped brackish water for heavy use.</strong> Since 2015 the Water Development Board has designated 31 brackish groundwater production zones. None has been added since 2019, and none is in Deep East Texas, so for now the better option is water the City already owns.</p>
+      <p><strong>The City can require it in the contract.</strong> The City owns the wells it would sell from. Any water deal can require a data center to cool with reused or lower-grade water. <a href="/good-water">The City already owns river and lake water it bought for industry</a>.</p>
       <span class="src">Sources: Texas Water Code §36.116(d); House Bill 30 (2015) and TWDB brackish groundwater production zone designations.</span>
     </div>
   </div>
@@ -300,11 +357,21 @@ footer .small{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,2
     <p class="lead"><a href="/your-say"><strong>This is your home, and you have a say.</strong> See who decides what, when they meet, and how to speak →</a></p>
     <ol class="steps">
       <li><strong>Watch the agendas.</strong> The Lufkin City Council votes on selling City water. The Pineywoods Groundwater Conservation District board votes on new wells. Texas law requires both to post an agenda at least 72 hours before a meeting. When a data center item appears on one, we’ll post it here and in the group.</li>
-      <li><strong>Attend and sign up to speak.</strong> You’ll have a few minutes. You don’t need notes. Give your name, where you live, and one sentence:<div class="say">“Reserve the Carrizo-Wilcox for the people who drink it. Require large users to cool with lower-grade or reused water, and put that in writing.”</div></li>
-      <li><strong>Put it in writing.</strong> A short email to the board before the meeting becomes part of the record, even if you can’t attend.</li>
+      <li><strong>Come and sign up to speak.</strong> You’ll have a few minutes. You don’t need notes. Give your name, where you live, and one sentence:<div class="say">“Save the Carrizo-Wilcox for the people who drink it. Require large users to cool with lower-grade or reused water, and put that in writing.”</div></li>
+      <li><strong>Put it in writing.</strong> A short email to the board before the meeting becomes part of the record, even if you can’t be there.</li>
       <li><strong>Bring a neighbor.</strong> Turnout matters. <a href="#help">Join us</a>.</li>
     </ol>
     <span class="src">Source: Texas Government Code §551.043 (72-hour notice).</span>
+  </div>
+</section>
+
+<section id="listen" class="tint">
+  <div class="wrap">
+    <div class="eyebrow">From the public record</div>
+    <h2>“You own the water rights, which means you own the choice.”</h2>
+    <p class="lead">That statement was made to the Lufkin Planning and Zoning Commission on Feb. 9, 2026. The official minutes record it as “concerns.” We got the City’s own recording through a public records request. Listen for yourself.</p>
+    <div class="btns"><a class="btn solid" href="https://grailsystems.io/carrizo_wilcox_aquifer/audio#feb9">Listen to the recordings →</a></div>
+    <span class="src">Source: City of Lufkin meeting recordings and minutes, released to ETLC under request CRR-2026-348.</span>
   </div>
 </section>
 
@@ -312,10 +379,10 @@ footer .small{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,2
   <div class="wrap">
     <div class="eyebrow">The bigger picture</div>
     <h2>East Texas is in the queue.</h2>
-    <p class="lead">ERCOT maintains a list of every power project seeking to connect to the Texas grid. Here’s what that list showed for the 15 East Texas counties we track.</p>
+    <p class="lead">ERCOT keeps a list of every power project asking to connect to the Texas grid. Here’s what that list showed for the 15 East Texas counties we track.</p>
     <div class="nums">
       <div class="num"><b>136</b><span>projects in the grid queue</span></div>
-      <div class="num"><b>30.3 GW</b><span>of total capacity seeking to connect</span></div>
+      <div class="num"><b>30.3 GW</b><span>of total capacity asking to connect</span></div>
       <div class="num"><b>6,837 MW</b><span>of it from gas plants</span></div>
       <div class="num"><b>54</b><span>with interconnection agreements already signed</span></div>
     </div>
@@ -323,22 +390,7 @@ footer .small{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,2
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="eyebrow">What’s moved so far</div>
-    <h2>The state changed its plan.</h2>
-    <p class="lead">ETLC was one voice among many. Here’s what has changed since we began speaking up.</p>
-    <ul class="moved">
-      <li><span class="when">May 27, 2026</span>Founder Fawn Zion testifies in Austin on the draft State Water Plan. <a href="https://grailsystems.io/founder">Read her testimony</a>.</li>
-      <li><span class="when">July 23, 2026</span>After more than 1,000 public comments, about 268 of them on data centers and crypto mining, the Water Development Board adopts its plan with new language on data center water use.</li>
-      <li><span class="when">Sept. 21, 2026</span>Governor Abbott orders the TCEQ to halt all permits sought by data centers until ERCOT finishes its audit.</li>
-      <li><span class="when">Oct. 1, 2026</span>The Region I water planning group enters ETLC’s written comment into the record.</li>
-      <li><span class="when">Oct. 9, 2026</span>The City of Lufkin asks the Attorney General for permission to withhold records ETLC requested. We paid the deposit anyway. <a href="/records">Track every request</a>.</li>
-    </ul>
-  </div>
-</section>
-
-<section style="padding-top:0">
+<section id="tools">
   <div class="wrap">
     <div class="eyebrow">The evidence</div>
     <h2>Check it yourself.</h2>
@@ -354,35 +406,23 @@ footer .small{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,2
   </div>
 </section>
 
-<section style="padding-top:0">
+<section id="town" style="padding-top:0">
   <div class="wrap">
     <div class="eyebrow">Do this in your town</div>
     <h2>You don’t need a title to take part.</h2>
     <ol class="steps">
-      <li><strong>Ask in writing.</strong> A public information request usually costs little and starts a legal deadline for the agency. Our <a href="/records">records page</a> shows exactly what we asked for. You’re welcome to reuse it.</li>
-      <li><strong>Find your regional water planning group.</strong> Texas has 16. They produce the water demand projections, and few members of the public comment. Yours will be noticed.</li>
-      <li><strong>Attend and speak plainly.</strong> Fifteen people spoke for themselves at the Austin hearing, and the plan changed.</li>
+      <li><strong>Ask in writing.</strong> A public information request usually costs little and puts the agency on a legal deadline. Our <a href="/records">records page</a> shows exactly what we asked for. You’re welcome to copy it.</li>
+      <li><strong>Find your regional water planning group.</strong> Texas has 16. They set the water demand estimates, and few people comment. Yours will be noticed.</li>
+      <li><strong>Come and speak plainly.</strong> Fifteen people spoke for themselves at the Austin hearing, and the plan changed.</li>
     </ol>
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="wrap">
-    <div>
-      <div class="eyebrow">Who’s behind this</div>
-      <h2>Fawn Elizabeth Zion</h2>
-      <p>Eighth-generation Texan. Mother of three. Self-taught systems architect and founder of Grail Systems, which built the tools on this site.</p>
-      <p style="margin-top:.8rem">She founded the coalition, testified in Austin in May 2026, and has filed public records requests ever since.</p>
-      <p style="margin-top:1.2rem"><a href="https://grailsystems.io/founder"><strong>Her story, testimony and proposals →</strong></a></p>
-    </div>
-  </div>
-</section>
-
-<section id="help" style="padding-top:0">
+<section id="help" class="tint">
   <div class="wrap">
     <div class="eyebrow">Help protect the Piney Woods</div>
     <h2>This work depends on neighbors.</h2>
-    <p class="lead">We aren’t a well-funded organization. We’re neighbors in Angelina County working from public records, joined by residents who are tired of being the last to know. Here’s how you can stand with us.</p>
+    <p class="lead">We don’t have big funding. We’re neighbors in Angelina County working from public records, along with residents who are tired of being the last to know. Here’s how you can stand with us.</p>
     <div class="help-proof">
       <span><b>651</b>neighbors in the group</span>
       <span><b>2,827</b>signed the petition to stop the Lufkin data center (April 2026)</span>
@@ -395,7 +435,7 @@ footer .small{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,2
         <a class="go" href="https://www.facebook.com/groups/1249053690274921/" target="_blank" rel="noopener">Join the group</a>
       </div>
       <div class="way give">
-        <h3>Contribute</h3>
+        <h3>Donate</h3>
         <p>Public records aren’t free. The City of Lufkin charged us a $54 deposit for one set. Angelina County charged $45. Each request costs money, travel and time away from work, and we cover it so the answers become public.</p>
         <div class="amts">
           <a href="https://cash.app/$EastTexasLegacy/25" target="_blank" rel="noopener">$25<small>travel to the next meeting</small></a>
@@ -415,27 +455,39 @@ footer .small{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,2
   </div>
 </section>
 
-<section id="words" style="padding-top:0">
+<section id="founder">
   <div class="wrap">
-    <div class="eyebrow">Glossary</div>
-    <h2>Terms used on this site.</h2>
-    <dl class="words">
-      <div><dt>Aquifer</dt><dd>Water held underground in the pore spaces of sand and rock. Wells draw from it.</dd></div>
-      <div><dt>Carrizo-Wilcox</dt><dd>The major aquifer beneath Deep East Texas. Lufkin, Nacogdoches and many household wells draw from it.</dd></div>
-      <div><dt>Recharge</dt><dd>Water from rain entering an aquifer. Here it occurs slowly, mostly where the sands reach the surface.</dd></div>
-      <div><dt>Brackish</dt><dd>Slightly salty groundwater. Suitable for some industrial uses, but not for drinking without treatment.</dd></div>
-      <div><dt>Acre-foot</dt><dd>Enough water to cover an acre a foot deep, about 326,000 gallons.</dd></div>
-      <div><dt>Groundwater district (GCD)</dt><dd>The local board that permits large wells. Ours is the Pineywoods Groundwater Conservation District.</dd></div>
-      <div><dt>Rule of capture</dt><dd>The long-standing Texas rule that lets a landowner pump the water beneath their land, even if that drains a neighbor’s well. Districts can limit it.</dd></div>
-      <div><dt>Public information request (PIA)</dt><dd>A written request for government records under the Texas Public Information Act. The agency must respond within deadlines set by law.</dd></div>
-      <div><dt>P&amp;Z</dt><dd>The City’s Planning and Zoning Commission. It handles zoning inside city limits.</dd></div>
-      <div><dt>SUP</dt><dd>Specific use permit: City permission for a use the zoning doesn’t normally allow.</dd></div>
-      <div><dt>ETJ</dt><dd>Extraterritorial jurisdiction: a band of land just outside city limits where the City has limited authority. The old Southland mill sits outside city limits.</dd></div>
-    </dl>
+    <div>
+      <div class="eyebrow">Who’s behind this</div>
+      <h2>Fawn Elizabeth Zion</h2>
+      <p>Eighth-generation Texan. Mother of three. Self-taught systems architect and founder of Grail Systems, which built the tools on this site.</p>
+      <p style="margin-top:.8rem">She founded the coalition, testified in Austin in May 2026, and has filed public records requests ever since.</p>
+      <p style="margin-top:1.2rem"><a href="https://grailsystems.io/founder"><strong>Her story, testimony and proposals →</strong></a></p>
+    </div>
   </div>
 </section>
 
-<section id="tip" style="padding-top:0">
+<section id="words" style="padding-top:0">
+  <div class="wrap">
+    <details class="fold"><summary>Glossary: terms used on this site</summary>
+    <dl class="words">
+      <div><dt>Aquifer</dt><dd>Water held underground in the spaces between grains of sand and rock. Wells draw from it.</dd></div>
+      <div><dt>Carrizo-Wilcox</dt><dd>The large aquifer under Deep East Texas. Lufkin, Nacogdoches and many household wells draw from it.</dd></div>
+      <div><dt>Recharge</dt><dd>Rainwater soaking back into an aquifer. Here it happens slowly, mostly where the sand reaches the surface.</dd></div>
+      <div><dt>Brackish</dt><dd>Slightly salty groundwater. Fine for some industrial uses, but not for drinking without treatment.</dd></div>
+      <div><dt>Acre-foot</dt><dd>Enough water to cover an acre a foot deep, about 326,000 gallons.</dd></div>
+      <div><dt>Groundwater district (GCD)</dt><dd>The local board that permits large wells. Ours is the Pineywoods Groundwater Conservation District.</dd></div>
+      <div><dt>Rule of capture</dt><dd>The long-standing Texas rule that lets a landowner pump the water under their land, even if that drains a neighbor’s well. Districts can limit it.</dd></div>
+      <div><dt>Public information request (PIA)</dt><dd>A written request for government records under the Texas Public Information Act. The agency must answer by deadlines set in law.</dd></div>
+      <div><dt>P&amp;Z</dt><dd>The City’s Planning and Zoning Commission. It handles zoning inside city limits.</dd></div>
+      <div><dt>SUP</dt><dd>Specific use permit: City permission for a use the zoning doesn’t normally allow.</dd></div>
+      <div><dt>ETJ</dt><dd>Extraterritorial jurisdiction: a band of land just outside city limits where the City has some authority. The old Southland mill sits outside city limits.</dd></div>
+    </dl>
+    </details>
+  </div>
+</section>
+
+<section id="tip" class="tint">
   <div class="wrap">
     <div class="eyebrow">Send us a tip</div>
     <h2>Seen something? Tell us.</h2>
@@ -448,10 +500,11 @@ footer .small{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,2
       <label for="t-body">What did you see, and when?</label>
       <textarea id="t-body" placeholder="Company names, dates, what it looked like. Photos can go in the email."></textarea>
       <button type="button" id="t-send">Open the email</button>
-      <p class="fine">Email isn’t anonymous. If you need to remain unnamed, tell us and we’ll keep your name confidential. We check every tip before anything goes public.</p>
+      <p class="fine">Email isn’t anonymous. If you need to stay unnamed, tell us and we’ll keep your name private. We check every tip before anything goes public.</p>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
 <a href="https://groundtruthtexas.org/texas">Ground Truth Texas: statewide map of data centers and crypto mines, by Grail Systems</a>

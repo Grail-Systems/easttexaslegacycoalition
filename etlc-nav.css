@@ -6,3 +6,13 @@
 .etlc-nav .etlc-links{display:flex;flex-wrap:wrap;gap:.3rem 1rem}
 .etlc-nav .etlc-her{font-weight:500;opacity:.9}
 @media print{.etlc-nav{display:none}}
+/* Dec. 2026: phones get one row that slides sideways, with full-size tap targets */
+.etlc-nav a{padding:.3rem 0}
+.etlc-nav a:focus-visible{outline:3px solid #F59E0B;outline-offset:2px;border-radius:3px}
+@media (max-width:760px){
+  .etlc-nav{flex-wrap:nowrap;gap:0 1rem;padding-right:0}
+  .etlc-nav .etlc-home{margin-right:0;flex:0 0 auto;padding:.55rem 0}
+  .etlc-nav .etlc-links{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:0 1.1rem;padding-right:1.1rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(to right,#000 88%,transparent);-webkit-mask-image:linear-gradient(to right,#000 88%,transparent)}
+  .etlc-nav .etlc-links::-webkit-scrollbar{display:none}
+  .etlc-nav .etlc-links a{padding:.55rem 0;flex:0 0 auto}
+}
