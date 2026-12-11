@@ -42,11 +42,11 @@ section{padding:4.5rem 0}
 /* hero */
 .hero{min-height:92vh;display:flex;align-items:flex-end;color:#fff;
   background:linear-gradient(to bottom,rgba(0,0,0,.2),rgba(0,0,0,.35) 40%,rgba(10,30,20,.92)),
-  url('/img/home-woods.jpg') center/cover no-repeat}
+  url('/img/home-pine.jpg') right center/cover no-repeat}
 .hero .wrap{padding-top:3rem;padding-bottom:4rem;width:100%}
 .hero .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#86EFAC;border:1px solid rgba(134,239,172,.45);padding:.3rem .8rem;border-radius:999px;margin-bottom:1.2rem}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.05;max-width:14ch;margin-bottom:1.3rem;text-shadow:0 2px 14px rgba(0,0,0,.35)}
-.hero h1 em{color:#86EFAC}
+.hero h1 em{color:#E2C27D}
 .hero p{max-width:620px;font-size:clamp(1.05rem,2.2vw,1.2rem);color:rgba(255,255,255,.9);border-left:3px solid #86EFAC;padding-left:1.2rem;margin-bottom:2rem}
 .btns{display:flex;flex-wrap:wrap;gap:.75rem}
 .btn{display:inline-block;padding:.85rem 1.6rem;border-radius:6px;font-weight:700;font-size:.95rem;text-decoration:none}
@@ -172,6 +172,20 @@ details.fold summary::after{content:"+";font-family:var(--sans);font-size:1.5rem
 details.fold[open] summary::after{content:"\2212"}
 details.fold[open]{padding-bottom:1.3rem}
 @media (max-width:700px){section{padding:2.75rem 0}.hero{min-height:auto}.hero .wrap{padding-top:3.5rem;padding-bottom:2.5rem}.btns .btn{flex:1 1 100%;text-align:center}}
+/* Dec. 11, 2026: Ledger facelift */
+.ledger{background:#0E221A;color:#fff}
+.ledger .eyebrow{color:#E2C27D}
+.ledger h2{color:#E2C27D}
+.ledger .lead{color:rgba(255,255,255,.85)}
+.ledger .covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;max-width:900px}
+.ledger .covers a{display:block;text-decoration:none;color:#fff;transition:transform .15s}
+.ledger .covers a:hover{transform:translateY(-3px)}
+.ledger .covers img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid rgba(226,194,125,.35);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.ledger .covers span{display:block;margin-top:.6rem;font-weight:700;font-size:.9rem;color:#EC8096}
+.ledger a.all{color:#E2C27D;font-weight:700}
+@media (max-width:700px){.ledger .covers{grid-template-columns:1fr 1fr}.ledger .covers a:last-child{grid-column:span 2;max-width:50%;justify-self:center}}
+@media (prefers-reduced-motion: reduce){.ledger .covers a{transition:none}}
+@media (max-width:700px){.hero{background:linear-gradient(to bottom,rgba(10,30,20,.45),rgba(10,30,20,.78) 35%,rgba(10,30,20,.95)),url('/img/home-pine.jpg') 72% center/cover no-repeat}}
 </style>
 <link rel="stylesheet" href="/atlas.css">
 <link rel="stylesheet" href="/etlc-nav.css">
@@ -194,7 +208,21 @@ details.fold[open]{padding-bottom:1.3rem}
   </div>
 </section>
 
-<nav class="pagenav" aria-label="On this page"><div class="wrap"><span>On this page</span><a href="#work">Our work</a><a href="#results">Results</a><a href="#basics">The water</a><a href="#coming">The projects</a><a href="#act">What you can do</a><a href="#help">Help</a></div></nav>
+<nav class="pagenav" aria-label="On this page"><div class="wrap"><span>On this page</span><a href="#ledger">The Ledger</a><a href="#work">Our work</a><a href="#results">Results</a><a href="#basics">The water</a><a href="#coming">The projects</a><a href="#act">What you can do</a><a href="#help">Help</a></div></nav>
+
+<section id="ledger" class="ledger">
+  <div class="wrap">
+    <div class="eyebrow">New: The Piney Woods Ledger</div>
+    <h2>Receipts, not rumors.</h2>
+    <p class="lead">Each issue follows one chapter of Powered Land. Every cover carries one fact from the public record, with its source printed right on it.</p>
+    <div class="covers">
+      <a href="/powered-land"><img src="/img/ledger/issue-1.jpg" width="1080" height="1350" loading="lazy" alt="Ledger Issue 1 cover: 500 gallons a day. The records show more."><span>Issue 1 · The water</span></a>
+      <a href="/arcturus"><img src="/img/ledger/issue-2.jpg" width="1080" height="1350" loading="lazy" alt="Ledger Issue 2 cover: 55 megawatts already on site. Who's using it?"><span>Issue 2 · The crypto mine</span></a>
+      <a href="/dark-matter"><img src="/img/ledger/issue-3.jpg" width="1080" height="1350" loading="lazy" alt="Ledger Issue 3 cover: The power came first. Whose name is on the meter?"><span>Issue 3 · The meter</span></a>
+    </div>
+    <p style="margin-top:1.4rem"><a class="all" href="/ledger">See all issues →</a></p>
+  </div>
+</section>
 
 <section id="start" class="tint">
   <div class="wrap">
@@ -217,7 +245,7 @@ details.fold[open]{padding-bottom:1.3rem}
       <div class="card">
         <h3>Powered Land</h3>
         <p>Our investigation, in three chapters: the water, the crypto mine at the old mill, and the name on the meter.</p>
-        <p><a href="/powered-land">Chapter 1</a> · <a href="/arcturus">Chapter 2: Arcturus</a> · <a href="/dark-matter">Chapter 3: Dark Matter</a></p>
+        <p><a href="/powered-land">Chapter 1</a> · <a href="/arcturus">Chapter 2: Arcturus</a> · <a href="/dark-matter">Chapter 3: Dark Matter</a> · <a href="/ledger">The Ledger</a></p>
       </div>
       <div class="card">
         <h3>Land and water</h3>
