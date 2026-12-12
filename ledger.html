@@ -51,6 +51,20 @@ p{max-width:66ch}
 footer{background:#1B4332;color:rgba(255,255,255,.8);padding:2.5rem 0 calc(2.5rem + env(safe-area-inset-bottom,0px));font-size:.92rem;margin-top:2.5rem}
 footer a{color:#86EFAC}
 footer strong{display:block;font-family:var(--serif);font-size:1.15rem;color:#fff;margin-bottom:.3rem}
+.ellie{margin:3rem 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2rem;align-items:start}
+.ellie .kicker{color:var(--rose)}
+.ellie h2{font-family:var(--serif);font-size:clamp(1.6rem,4vw,2.1rem);line-height:1.15;margin-bottom:.6rem}
+.ellie p+p{margin-top:.8rem}
+.receipt{background:#FBF6EA;color:#2A2621;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:.93rem;line-height:1.55;padding:1.6rem 1.4rem 1.9rem;border-radius:4px 4px 0 0;box-shadow:0 3px 14px rgba(0,0,0,.18);position:relative;margin-bottom:12px}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(-45deg,transparent 8px,#FBF6EA 0) 0 0/16px 12px repeat-x,linear-gradient(45deg,transparent 8px,#FBF6EA 0) 0 0/16px 12px repeat-x}
+.receipt .top{text-align:center;font-weight:700;letter-spacing:.06em}
+.receipt .sub{text-align:center;font-size:.85rem;color:#5C544A}
+.receipt hr{border:0;border-top:2px dashed #B5AC9C;margin:.9rem 0}
+.receipt dt{font-weight:700;margin-top:.7rem;color:#8A2E52}
+.receipt dt:first-child{margin-top:0}
+.receipt dd{margin:0}
+.receipt .src{font-size:.8rem;color:#5C544A}
+@media (max-width:720px){.ellie{grid-template-columns:1fr;gap:1.4rem}}
 </style>
 <link rel="stylesheet" href="/etlc-nav.css">
 </head>
@@ -83,6 +97,30 @@ footer strong{display:block;font-family:var(--serif);font-size:1.15rem;color:#ff
     <a class="read" href="/dark-matter">Read Chapter 3</a>
   </li>
 </ul>
+<!-- Dec. 12, 2026: Ellie's Receipt No. 1 -->
+<section class="ellie" id="ellie" aria-labelledby="ellie-h">
+  <div>
+    <p class="kicker">Ellie's Receipt No. 1</p>
+    <h2 id="ellie-h">What we were told, and what was asked for</h2>
+    <p>Meet Ellie, the newest member of the Ledger team. She has one job: find the one fact nobody else bothered to check, and hand it over with the receipt.</p>
+    <p>Both lines on her first receipt come from the City of Lufkin's own records. The sources are printed right on it.</p>
+  </div>
+  <div class="receipt" role="group" aria-label="Ellie's Receipt No. 1">
+    <p class="top">PUBLIC RECORD RECEIPT</p>
+    <p class="sub">City of Lufkin · Amp Z data center</p>
+    <hr>
+    <dl>
+      <dt>WHAT WE WERE TOLD (Feb. 2026):</dt>
+      <dd>About 500 gallons a day, "similar to the water usage of three homes."</dd>
+      <dt>WHAT WAS ASKED FOR (Sept. 2025):</dt>
+      <dd>A City letter for 20 million gallons a day of city water, plus 17 million of surface water.</dd>
+      <dt>THEIR NOTE:</dt>
+      <dd>They didn't expect to use that much, but wanted enough "in any design scenario."</dd>
+    </dl>
+    <hr>
+    <p class="src">Sources: City of Lufkin release, Feb. 5, 2026; City records CRR-2026-315, Item 11 (emails of Sept. 16, 2025).</p>
+  </div>
+</section>
 <section class="ask">
   <h2>Pass it on</h2>
   <p>Most of our neighbors haven't seen these records yet. Share one issue with one person who should.</p>
@@ -94,7 +132,7 @@ footer strong{display:block;font-family:var(--serif);font-size:1.15rem;color:#ff
     <strong>East Texas Legacy Coalition</strong>
     Founded by Fawn Elizabeth Zion. Angelina County, Texas.<br>
     <a href="/">The water fight</a>&emsp;<a href="/your-say">Where you get a say</a>&emsp;<a href="/projects">Seven projects</a>&emsp;<a href="/pineywoods-rules">Pineywoods rules</a>&emsp;<a href="https://easttexaslegacy.org/library">Library</a>&emsp;<a href="/records">Records requests</a>&emsp;<a href="/donate">Donate</a>&emsp;<a href="https://www.facebook.com/groups/1249053690274921/">Facebook group</a>&emsp;<a href="mailto:hello@easttexaslegacycoalition.org">hello@easttexaslegacycoalition.org</a><br>
-    Last checked against sources Dec. 11, 2026. Built by <a href="https://grailsystems.io/">Grail Systems</a>.
+    Last checked against sources Dec. 12, 2026. Built by <a href="https://grailsystems.io/">Grail Systems</a>.
   </div>
 </footer>
 </body>
