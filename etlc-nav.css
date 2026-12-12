@@ -92,3 +92,9 @@ header.banner:has(img[src*="al-mill2-exterior"]) .kicker::before{content:"";disp
 header.banner:has(img[src*="al-mill2-exterior"]) h1{max-width:20ch}
 header.banner:has(img[src*="al-mill2-exterior"]) .lead{border-left-color:#E2C27D}
 body:has(header.banner img[src*="al-mill2-exterior"]) .rail .chapter:first-of-type p:first-of-type::first-letter{color:var(--lx-rose)}
+/* Dec. 11, 2026: page tops run edge to edge on every page */
+header.intro{overflow:visible!important;border-radius:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+/* headings inside the dark green boxes stay readable */
+.ask h2{color:#E2C27D!important}
+/* the local-seats pages are always light below the top, so their headings use the deeper gold */
+body:has(> header > div.wrap) main h2:not(.card h2){color:#8A6A1E!important}
