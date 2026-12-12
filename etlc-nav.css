@@ -16,3 +16,19 @@
   .etlc-nav .etlc-links::-webkit-scrollbar{display:none}
   .etlc-nav .etlc-links a{padding:.55rem 0;flex:0 0 auto}
 }
+/* Dec. 11, 2026: Ledger accents on every page */
+.etlc-nav{border-bottom:3px solid #E2C27D}
+html body h1 em,html body h2 em{color:#B83A57!important}
+p.kicker:not(.card .kicker){color:#8A6A1E}
+.ledger-box{display:flex;gap:.9rem;align-items:center;margin:1.1rem 0 .3rem;padding:.7rem .8rem;max-width:32rem;border:1px solid #C9A85C;border-radius:10px;background:rgba(226,194,125,.10);color:inherit;text-decoration:none!important}
+.ledger-box img{width:76px;height:auto;border-radius:4px;flex:0 0 auto;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.ledger-box span{font:400 .95rem/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ledger-box b{display:block;color:#8A6A1E;letter-spacing:.02em}
+.ledger-box i{display:block;font-style:normal;font-weight:700;color:#B83A57;margin-top:.3rem}
+.ledger-box:hover i,.ledger-box:focus i{text-decoration:underline}
+@media (prefers-color-scheme: dark){
+  html body h1 em,html body h2 em{color:#EC8096!important}
+  p.kicker:not(.card .kicker){color:#E2C27D}
+  .ledger-box b{color:#E2C27D}
+  .ledger-box i{color:#EC8096}
+}
