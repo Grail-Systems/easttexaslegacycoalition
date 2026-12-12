@@ -16,43 +16,37 @@
   .etlc-nav .etlc-links::-webkit-scrollbar{display:none}
   .etlc-nav .etlc-links a{padding:.55rem 0;flex:0 0 auto}
 }
-/* Dec. 11, 2026: Ledger look v2 (pink, mustard, teal) on every page */
-:root{--lx-pine:#0B1F15;--lx-rose:#B4436C;--lx-mustard:#8F6B0E;--lx-teal:#0F766E;--lx-stripe:linear-gradient(90deg,#EC8096 0 33.4%,#E3B23C 33.4% 66.7%,#3FBFAE 66.7%)}
-@media (prefers-color-scheme: dark){:root{--lx-rose:#EC8096;--lx-mustard:#E3B23C;--lx-teal:#5CC8BA}}
+/* Dec. 11, 2026: Ledger look v3 (Ledger lettering: gold and pink) on every page */
+:root{--lx-rose:#B4436C;--lx-gold:#8A6A1E}
+@media (prefers-color-scheme: dark){:root{--lx-rose:#EC8096;--lx-gold:#E2C27D}}
 html{overflow-x:clip}
 ::selection{background:#EC8096;color:#0B1F15}
-/* the three-color sliver under the menu */
-.etlc-nav{border-bottom:0!important}
-.etlc-nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--lx-stripe);pointer-events:none}
-/* labels: mustard with a pink dot */
-p.kicker:not(.card .kicker),header.intro .kicker{color:var(--lx-mustard)!important}
+/* one gold line under the menu */
+.etlc-nav{border-bottom:3px solid #E2C27D}
+/* labels: gold with a pink dot */
+p.kicker:not(.card .kicker),header.intro .kicker{color:var(--lx-gold)!important}
 p.kicker:not(.card .kicker)::before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:#EC8096;margin-right:.5em;vertical-align:.08em}
-/* italic words in headlines go pink */
+/* Ledger lettering: italic words in headlines pink, section headings gold */
 html body h1 em,html body h2 em{color:var(--lx-rose)!important}
-/* section headings get a short mustard-to-pink sliver */
-main:not(#main) h2:not(.card h2):not(header h2):not(.ledger-box h2){background:linear-gradient(90deg,#E3B23C,#EC8096) no-repeat left bottom/3.2rem 3px;padding-bottom:.45rem}
-/* links in the reading text: teal underline */
-main:not(#main) p a:not(.btn),main:not(#main) li a:not(.btn){text-decoration-color:var(--lx-teal);text-decoration-thickness:2px;text-underline-offset:3px}
-blockquote{border-left-color:var(--lx-teal)!important}
+main:not(#main) h2:not(.card h2):not(header h2){color:var(--lx-gold)}
 /* woods-photo page tops on the article pages */
 header.intro{position:relative;isolation:isolate;color:#fff;padding-top:3.2rem!important;padding-bottom:2.4rem!important;margin-bottom:2rem}
 header.intro::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;
-  background:linear-gradient(90deg,rgba(8,24,16,.93) 0%,rgba(8,24,16,.82) 45%,rgba(8,24,16,.45) 80%,rgba(8,24,16,.35)),linear-gradient(to bottom,rgba(8,24,16,.2),rgba(8,24,16,.85)),url('/img/home-woods-real.jpg') center/cover no-repeat}
-header.intro::after{content:"";position:absolute;bottom:0;height:4px;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--lx-stripe)}
+  background:linear-gradient(90deg,rgba(8,24,16,.93) 0%,rgba(8,24,16,.82) 45%,rgba(8,24,16,.45) 80%,rgba(8,24,16,.35)),linear-gradient(to bottom,rgba(8,24,16,.2),rgba(8,24,16,.85)),url('/img/home-woods-real.jpg') center/cover no-repeat;
+  border-bottom:3px solid #E2C27D}
 header.intro h1{color:#fff!important;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 header.intro h1 em{color:#EC8096!important}
-header.intro .kicker{color:#E3B23C!important}
+header.intro .kicker,body > header p.kicker{color:#E2C27D!important}
 header.intro .by,header.intro p,header.intro .lede{color:rgba(255,255,255,.86)!important}
-header.intro a{color:#86EFAC!important;text-decoration-color:#3FBFAE}
+header.intro a{color:#86EFAC!important}
 /* woods-photo tops on the local-seats pages */
-body > header:has(> div.wrap){position:relative;color:#fff;border-bottom:4px solid transparent;border-image:var(--lx-stripe) 1;
+body > header:has(> div.wrap){position:relative;color:#fff;border-bottom:3px solid #E2C27D;
   background:linear-gradient(90deg,rgba(8,24,16,.93) 0%,rgba(8,24,16,.82) 45%,rgba(8,24,16,.5) 80%,rgba(8,24,16,.4)),linear-gradient(to bottom,rgba(8,24,16,.2),rgba(8,24,16,.85)),url('/img/home-woods-real.jpg') center/cover no-repeat!important}
 /* the Ledger box on the three chapters */
-.ledger-box{display:flex;gap:.9rem;align-items:center;margin:1.2rem 0 .3rem;padding:.7rem .85rem;max-width:32rem;border:1px solid #E3B23C;border-left:5px solid #3FBFAE;border-radius:10px;background:rgba(8,24,16,.55);color:rgba(255,255,255,.9)!important;text-decoration:none!important}
+.ledger-box{display:flex;gap:.9rem;align-items:center;margin:1.2rem 0 .3rem;padding:.7rem .85rem;max-width:32rem;border:1px solid #E2C27D;border-radius:10px;background:rgba(8,24,16,.55);color:rgba(255,255,255,.9)!important;text-decoration:none!important}
 .ledger-box img{width:76px;height:auto;border-radius:4px;flex:0 0 auto;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .ledger-box span{font:400 .95rem/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:rgba(255,255,255,.9)!important}
-.ledger-box b{display:block;color:#E3B23C!important;letter-spacing:.02em}
+.ledger-box b{display:block;color:#E2C27D!important;letter-spacing:.02em}
 .ledger-box i{display:block;font-style:normal;font-weight:700;color:#EC8096!important;margin-top:.3rem}
 .ledger-box:hover i,.ledger-box:focus-visible i{text-decoration:underline}
-.ledger-box:focus-visible{outline:3px solid #3FBFAE;outline-offset:2px}
-@media (prefers-reduced-motion:no-preference){.ledger-box{transition:transform .15s}.ledger-box:hover{transform:translateY(-1px)}}
+.ledger-box:focus-visible{outline:3px solid #E2C27D;outline-offset:2px}
