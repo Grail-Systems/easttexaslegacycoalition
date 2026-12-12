@@ -50,3 +50,6 @@ body > header:has(> div.wrap){position:relative;color:#fff;border-bottom:3px sol
 .ledger-box i{display:block;font-style:normal;font-weight:700;color:#EC8096!important;margin-top:.3rem}
 .ledger-box:hover i,.ledger-box:focus-visible i{text-decoration:underline}
 .ledger-box:focus-visible{outline:3px solid #E2C27D;outline-offset:2px}
+/* Dec. 11, 2026: credit lines in Ledger pink */
+p.by{color:var(--lx-rose)!important}
+header.intro p.by{color:#EC8096!important}
