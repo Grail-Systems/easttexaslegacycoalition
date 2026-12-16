@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meeting Watch | East Texas Legacy Coalition</title>
-<meta name="description" content="Public meetings in Angelina and Nacogdoches counties, checked every hour from 6 AM to 10 PM: commissioners courts, city councils, school boards, Angelina College and local districts. When each notice was posted, when the meeting is, and the business days in between.">
+<meta name="description" content="Public meetings in Angelina and Nacogdoches counties, checked four times every weekday: commissioners courts, city councils, school boards, Angelina College and local districts. When each notice was posted, when the meeting is, and the business days in between.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Meeting Watch: when was it posted, and when is the meeting?">
-<meta property="og:description" content="Commissioners courts, city councils, school boards and more in Angelina and Nacogdoches counties, checked every hour. See what's coming up and get an email when a new meeting is posted. Free.">
+<meta property="og:description" content="Commissioners courts, city councils, school boards and more in Angelina and Nacogdoches counties, checked four times every weekday. See what's coming up and get an email when a new meeting is posted. Free.">
 <meta property="og:url" content="https://easttexaslegacycoalition.org/meeting-watch">
 <meta property="og:image" content="/img/hist/hc-lufkin-depot-1959.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -70,7 +70,7 @@ table.hist td.n{text-align:center;font-weight:700}
 <header class="banner">
   <img class="bg" src="/img/hist/hc-lufkin-depot-1959.jpg" alt="Lufkin's Southern Pacific passenger depot, about 1959">
   <span class="credit">Lufkin's Southern Pacific passenger depot, about 1959. Courtesy of The History Center, Diboll, Texas.</span>
-  <div class="wrap"><span class="kicker">Meeting Watch</span><h1>You can't show up to a meeting you didn't know about.</h1><p class="lead">Public meetings in Angelina and Nacogdoches counties, checked every hour from 6 AM to 10 PM: commissioners courts, city councils, school boards, Angelina College, and the appraisal, health, airport, river and groundwater boards. When each notice was posted, when the meeting is, and the business days in between. Facts, not verdicts.</p></div>
+  <div class="wrap"><span class="kicker">Meeting Watch</span><h1>You can't show up to a meeting you didn't know about.</h1><p class="lead">Public meetings in Angelina and Nacogdoches counties, checked four times every weekday: commissioners courts, city councils, school boards, Angelina College, and the appraisal, health, airport, river and groundwater boards. When each notice was posted, when the meeting is, and the business days in between. Facts, not verdicts.</p></div>
 </header>
 <main class="wrap"><div class="rail">
 
@@ -89,7 +89,7 @@ table.hist td.n{text-align:center;font-weight:700}
 
 <section class="chapter" id="who">
   <h2>Who we watch</h2>
-  <p>Each board posts its notices its own way, so each one gets its own reader. Every board below is checked every hour from 6 AM to 10 PM.</p>
+  <p>Each board posts its notices its own way, so each one gets its own reader. Every board below is checked four times every weekday, from morning to just after offices close.</p>
   <ul class="mtg" id="coverage"></ul>
 </section>
 
@@ -114,7 +114,7 @@ table.hist td.n{text-align:center;font-weight:700}
 <section class="chapter" id="how">
   <h2>How it works</h2>
   <ul>
-    <li>Every hour from 6 AM to 10 PM, it checks each body wherever that body posts its notices, for new and changed agendas.</li>
+    <li>Four times every weekday, from morning to just after offices close, it checks each body wherever that body posts its notices, for new and changed agendas.</li>
     <li>It saves a copy of each agenda with a digital fingerprint, so any later change to the file shows up.</li>
     <li>It reads each notice's filed or posted date and its meeting date. Before every run it checks itself against agendas with known answers, and if any check fails, nothing is published.</li>
     <li>It never calls a notice "late" or "illegal." It shows the dates and the count, and you decide.</li>
@@ -173,7 +173,7 @@ table.hist td.n{text-align:center;font-weight:700}
       if (!box.querySelector('input[name="lists_25[]"]:checked')) { e.preventDefault(); document.getElementById("msg").textContent = "Pick at least one kind of meeting."; }
     });
   } else {
-    box.innerHTML = '<p><b>Email alerts are being set up now.</b> Until they open, this page updates every hour on its own. Bookmark it, or join the coalition on <a href="https://www.facebook.com/groups/1249053690274921">Facebook</a> and we\'ll post when alerts go live.</p>';
+    box.innerHTML = '<p><b>Email alerts are being set up now.</b> Until they open, this page updates on its own four times every weekday. Bookmark it, or join the coalition on <a href="https://www.facebook.com/groups/1249053690274921">Facebook</a> and we\'ll post when alerts go live.</p>';
   }
 
   var bodyFilter = "", topicFilter = "", latestBy = {}, cxlKeys = {};
@@ -190,7 +190,7 @@ table.hist td.n{text-align:center;font-weight:700}
       (sources.counties[cid].sources || []).forEach(function(s){
         if (s.enabled === false) return;
         var h = health && health.sources ? health.sources[s.id] : null;
-        var state = !h ? "waiting for its first check" : (h.ok ? "checked every hour" : "didn't answer on the last check; we keep trying");
+        var state = !h ? "waiting for its first check" : (h.ok ? "checked every weekday" : "didn't answer on the last check; we keep trying");
         var lt = latestBy[s.body];
         var li = document.createElement("li");
         li.innerHTML = "<h3>" + esc(s.body) + '<span class="kind">' + esc(state) + "</span></h3>" + (lt ? '<span class="note">Latest agenda on file: ' + esc(nice(lt, true)) + " meeting</span>" : '<span class="note">No agenda on file yet</span>') + (s.notes ? '<span class="note">' + esc(s.notes) + "</span>" : "");
@@ -209,13 +209,13 @@ table.hist td.n{text-align:center;font-weight:700}
     var st = document.getElementById("status");
     var ok = health && health.sources ? Object.keys(health.sources).every(function(k){ return health.sources[k].ok || health.sources[k].optional; }) : true;
     st.innerHTML = "Last checked " + esc(nice(data.updated, true)) + ", " + esc(clock(data.updated)) + " Central." +
-      (ok ? " All sources answered." : " One source didn't answer on the last check; we'll keep trying every hour.");
+      (ok ? " All sources answered." : " One source didn't answer on the last check; we'll try again on the next check.");
     if (!ok) st.className = "status bad";
 
     cxlKeys = {}; docs.forEach(function(x){ if (x.facts.cancelled) cxlKeys[cxlKey(x)] = 1; });
     var up = docs.filter(function(x){ return meetingDate(x.facts) >= today && (!bodyFilter || x.body === bodyFilter) && hasTopic(x); }).reverse();
     var ul = document.getElementById("upcoming"); ul.innerHTML = "";
-    if (!up.length) ul.innerHTML = "<li>No upcoming meeting is posted yet" + (bodyFilter ? " for " + esc(bodyFilter) : "") + (topicFilter ? " that mentions " + esc(topicFilter) : "") + ". This page checks every hour.</li>";
+    if (!up.length) ul.innerHTML = "<li>No upcoming meeting is posted yet" + (bodyFilter ? " for " + esc(bodyFilter) : "") + (topicFilter ? " that mentions " + esc(topicFilter) : "") + ". This page checks four times every weekday.</li>";
     up.forEach(function(x){ ul.appendChild(card(x, true)); });
 
     var tally = {};
