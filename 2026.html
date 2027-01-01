@@ -45,18 +45,21 @@ b.l{color:var(--rose)}
 .venmo a:hover{background:var(--gold2)}
 .end{margin-top:2.2rem;color:var(--gold2)}
 .more{margin-top:1.2rem;font-size:.98rem}
-aside.music{margin:3.5rem auto 0;padding-top:1.4rem;border-top:1px solid var(--line);color:var(--dim);font-size:.85rem}
+aside.music{margin:3.5rem auto 0;padding-top:1.4rem;border-top:1px solid var(--line);color:var(--dim);font-size:.85rem;scroll-margin-top:1rem}
+.bee{position:relative;display:inline-block}
+.note{position:absolute;left:100%;top:.1rem;margin-left:.35rem;white-space:nowrap;font-size:.8rem;line-height:1;color:var(--dim);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.32rem .6rem}
+.note:hover{color:var(--gold2);border-color:var(--gold)}
 aside.music iframe{display:block;margin:.7rem auto .5rem;border:0;border-radius:6px;max-width:100%}
 footer{border-top:1px solid var(--line);color:var(--dim);padding:2rem 1.4rem calc(2rem + env(safe-area-inset-bottom,0px));font-size:.9rem;text-align:center}
 footer strong{display:block;font-family:var(--serif);font-size:1.1rem;color:var(--cream);margin-bottom:.3rem}
 @media print{aside.music,nav{display:none}body{background:#fff;color:#000}h1,h2,b.d,b.l,.cap,.star{color:#000}}
 </style>
 </head>
-<body>
+<body id="top">
 <nav class="etlc-nav" aria-label="East Texas Legacy Coalition"><a class="etlc-home" href="/">East Texas Legacy Coalition</a><span class="etlc-links"><a href="/our-work">Our work</a><a href="/powered-land">Powered Land</a><a href="/records">Records</a><a href="/meeting-watch">Meeting Watch</a><a href="/lufkin-seats">Local seats</a><a href="/landowners">Landowners</a><a href="https://grailsystems.io/carrizo_wilcox_aquifer/">The map</a><a href="/press">For reporters</a><a href="/donate">Donate</a><a class="etlc-her" href="https://easttexaslegacy.org/">Our heritage</a></span></nav>
 <main>
 <header class="roll">
-  <div class="bee" aria-hidden="true">&#x1F41D;</div>
+  <div class="bee"><span aria-hidden="true">&#x1F41D;</span><a class="note" href="#music" title="Play the credits music">&#9834; music</a></div>
   <h1>2026.<br>Roll the credits.</h1>
   <p class="by">The full version &middot; Dec. 31, 2026 &middot; East Texas Legacy Coalition</p>
 </header>
@@ -194,10 +197,10 @@ footer strong{display:block;font-family:var(--serif);font-size:1.1rem;color:var(
 <p class="cap">East Texas Legacy Coalition</p>
 </section>
 <p class="more"><a href="/donate">Other ways to give</a> &middot; <a href="/records">See the records</a> &middot; <a href="/our-work">Our work</a></p>
-<aside class="music" aria-label="Credits music">
+<aside class="music" id="music" aria-label="Credits music">
   Credits music: &ldquo;Last of My Kind,&rdquo; Shaboozey featuring Paul Cauthen.
   <iframe width="260" height="200" loading="lazy" src="https://www.youtube-nocookie.com/embed/769vXLvjxvA" title="Last of My Kind, Shaboozey featuring Paul Cauthen (official audio)" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  <a href="https://youtu.be/769vXLvjxvA" rel="noopener">Play it on YouTube</a>
+  <a href="https://youtu.be/769vXLvjxvA" rel="noopener">Play it on YouTube</a> &middot; <a href="#top">Back to the top</a>
 </aside>
 </main>
 <footer>
