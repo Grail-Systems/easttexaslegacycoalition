@@ -98,3 +98,9 @@ header.intro{overflow:visible!important;border-radius:0!important;background:tra
 .ask h2{color:#E2C27D!important}
 /* the local-seats pages are always light below the top, so their headings use the deeper gold */
 body:has(> header > div.wrap) main h2:not(.card h2){color:#8A6A1E!important}
+/* Jan. 2027: seven links, all in sight on a phone */
+@media (max-width:760px){
+  .etlc-nav{flex-wrap:wrap;padding-right:1.1rem}
+  .etlc-nav .etlc-home{flex:1 0 100%;padding:.3rem 0 0}
+  .etlc-nav .etlc-links{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;gap:0 .9rem;padding-right:0;font-size:.9rem}
+}

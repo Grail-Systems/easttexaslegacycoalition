@@ -203,9 +203,21 @@ html body .hero h1 em{color:#EC8096!important}
 </style>
 <link rel="stylesheet" href="/atlas.css">
 <link rel="stylesheet" href="/etlc-nav.css">
+<style>
+/* Jan. 2027 draft: pictures first, detail folded */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem;margin-top:1.4rem}
+.shots img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top;border-radius:6px;border:1px solid rgba(226,194,125,.35)}
+.shots figcaption{margin-top:.7rem;color:rgba(255,255,255,.82)}.shots figcaption b{display:block;color:#fff;font-size:1.15rem;line-height:1.35;margin-bottom:.2rem}
+.after{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.6rem 1.8rem}
+.shots figure:nth-child(2) img{object-fit:contain;object-position:center;background:#fff}
+details.fold{margin-top:1rem;scroll-margin-top:1rem}.foldin{padding:.3rem 0 .6rem}
+#more details.fold summary{font-size:1.2rem}
+.inband{padding:1.4rem;border-radius:8px}
+@media (max-width:700px){.shots{grid-template-columns:1fr}.straws{padding:.5rem}.straws svg{min-width:0}.straws text{font-size:20px}.straws text[font-size="13"]{font-size:17px}.straws text[font-size="18"]{font-size:25px}}
+</style>
 </head>
 <body>
-<nav class="etlc-nav" aria-label="East Texas Legacy Coalition"><a class="etlc-home" href="/">East Texas Legacy Coalition</a><span class="etlc-links"><a href="/our-work">Our work</a><a href="/powered-land">Powered Land</a><a href="/records">Records</a><a href="/meeting-watch">Meeting Watch</a><a href="/lufkin-seats">Local seats</a><a href="/landowners">Landowners</a><a href="https://grailsystems.io/carrizo_wilcox_aquifer/">The map</a><a href="/press">For reporters</a><a href="/donate">Donate</a><a class="etlc-her" href="https://easttexaslegacy.org/">Our heritage</a></span></nav>
+<nav class="etlc-nav" aria-label="East Texas Legacy Coalition"><a class="etlc-home" href="/">East Texas Legacy Coalition</a><span class="etlc-links"><a href="/2026">Our story</a><a href="/our-work">Our work</a><a href="/powered-land">Powered Land</a><a href="/records">Records</a><a href="/meeting-watch">Meeting Watch</a><a href="/press">For reporters</a><a href="/donate">Donate</a></span></nav>
 
 <a class="skip" href="#main">Skip to the main content</a>
 <main id="main">
@@ -223,95 +235,70 @@ html body .hero h1 em{color:#EC8096!important}
   </div>
 </section>
 
-<nav class="pagenav" aria-label="On this page"><div class="wrap"><span>On this page</span><a href="#ledger">The Ledger</a><a href="#work">Our work</a><a href="#results">Results</a><a href="#basics">The water</a><a href="#coming">The projects</a><a href="#act">What you can do</a><a href="#help">Help</a></div></nav>
-
 <section id="ledger" class="ledger">
   <div class="wrap">
-    <div class="eyebrow">New: The Piney Woods Ledger</div>
     <h2>Receipts, not rumors.</h2>
-    <p class="lead">Each issue follows one chapter of Powered Land. Every cover carries one fact from the public record, with its source printed right on it.</p>
-    <div class="covers">
-      <a href="/powered-land"><img src="/img/ledger/issue-1.jpg" width="1080" height="1350" loading="lazy" alt="Ledger Issue 1 cover: 500 gallons a day. The records show more."><span>Issue 1 · The water</span></a>
-      <a href="/arcturus"><img src="/img/ledger/issue-2.jpg" width="1080" height="1350" loading="lazy" alt="Ledger Issue 2 cover: 55 megawatts already on site. Who's using it?"><span>Issue 2 · The crypto mine</span></a>
-      <a href="/dark-matter"><img src="/img/ledger/issue-3.jpg" width="1080" height="1350" loading="lazy" alt="Ledger Issue 3 cover: The power came first. Whose name is on the meter?"><span>Issue 3 · The meter</span></a>
+    <div class="shots">
+      <figure><a href="/img/2026/crypto-mine-old-mill.jpg"><img src="/img/2026/crypto-mine-old-mill.jpg" alt="Rows of white mining containers and power poles in front of a large building at sunset, seen across tall grass." loading="lazy"></a><figcaption><b>The crypto mine at the old paper mill.</b> Filmed from the road.</figcaption></figure>
+      <figure><a href="/img/2026/city-email-2025-07-28.jpg"><img src="/img/2026/city-email-2025-07-28.jpg" alt="A page from City of Lufkin records: an email asking whether the city is capable of delivering 20 million gallons per day to the Champion mill site." loading="lazy"></a><figcaption><b>The town was told a data center would use the water of three homes.</b> The City’s own emails show the developer asking about 20 million gallons a day. Released under request CRR-2026-315.</figcaption></figure>
+      <figure><a href="/img/2026/sign-in-sheet-feb-9.jpg"><img src="/img/2026/sign-in-sheet-feb-9.jpg" alt="A City of Lufkin Planning and Zoning sign-in sheet headed January 29, 2026, with one name showing, Fawn Zion, and the rest blacked out." loading="lazy"></a><figcaption><b>Once we were told a sign-in sheet didn’t exist.</b> Eight days later it turned up. It’s from Feb. 9, our first meeting. The City says the Jan. 29 on it is a mislabel.</figcaption></figure>
+      <figure><a href="/img/2026/ag-ruling-2026-12-17.jpg"><img src="/img/2026/ag-ruling-2026-12-17.jpg" alt="The first page of a letter from the Attorney General of Texas dated December 17, 2026, numbered OR2026-058997." loading="lazy"></a><figcaption><b>The Attorney General ruled Dec. 17.</b> The City may hold back a few pages and must release the rest. No. OR2026-058997.</figcaption></figure>
     </div>
-    <p style="margin-top:1.4rem"><a class="all" href="/ledger">See all issues →</a></p>
+    <p class="after"><a class="all" href="/2026">See the whole year →</a> <a class="all" href="/powered-land">Read the investigation: Powered Land →</a></p>
   </div>
 </section>
 
-<section id="start" class="tint">
+<section id="listen">
   <div class="wrap">
-    <div class="eyebrow">Start where you are</div>
-    <h2>What brings you here?</h2>
-    <div class="paths">
-      <a class="path" href="/your-say"><b>I live here</b><span>See who decides what, when they meet, and how to speak.</span><i>Where you get a say →</i></a>
-      <a class="path" href="/landowners"><b>I own land</b><span>Sign up for hearing dates and any filing that fits your land.</span><i>Landowner sign-up →</i></a>
-      <a class="path" href="/press"><b>I’m a reporter</b><span>The records, the sources, and how to reach us.</span><i>For reporters →</i></a>
-      <a class="path" href="#help"><b>I want to help</b><span>Join the group, donate, or share this page.</span><i>Ways to help →</i></a>
-    </div>
+    <div class="eyebrow">From the public record</div>
+    <h2>“You own the water rights, which means you own the choice.”</h2>
+    <p class="lead">That statement was made to the Lufkin Planning and Zoning Commission on Feb. 9, 2026. The official minutes record it as “concerns.” We got the City’s own recording through a public records request. Listen for yourself.</p>
+    <div class="btns"><a class="btn solid" href="https://grailsystems.io/carrizo_wilcox_aquifer/audio#feb9">Listen to the recordings →</a></div>
+    <span class="src">Source: City of Lufkin meeting recordings and minutes, released to ETLC under request CRR-2026-348.</span>
   </div>
 </section>
 
-<section id="work">
+<section id="coming" class="tint">
   <div class="wrap">
-    <div class="eyebrow">What we do</div>
-    <h2>Five places to start.</h2>
+    <div class="eyebrow">What’s coming to Lufkin</div>
+    <h2>Three projects, one aquifer.</h2>
+    <div class="cards">
+      <div class="card"><h3>Amp Z</h3><div class="where">Old Southland Paper Mill, Highway 103 East</div><p>About 1,041 acres optioned for an AI data center campus, with an on-site natural gas plant of about 743 megawatts.</p></div>
+      <div class="card"><h3>HyperDataGrid</h3><div class="where">Old Northern Chip Mill, Ben Dunn Road</div><p>About 40 acres. Three groundwater permits for 13 million gallons a year in all, approved by staff with no board vote.</p></div>
+      <div class="card"><h3>WattBridge</h3><div class="where">Pineywoods Groundwater Conservation District</div><p>Asked for 1.5 billion gallons a year in March 2026. On hold since July, the district’s general manager told us Sept. 22.</p></div>
+    </div>
+    <details class="fold" id="projects-full"><summary>The full record on all three, with sources</summary><div class="foldin">
+    <p class="lead">Every figure here comes from a public record or a published report, and its source is listed right below it. If we can’t document it, we don’t publish it.</p>
     <div class="cards">
       <div class="card">
-        <h3>Powered Land</h3>
-        <p>Our investigation, in three chapters: the water, the crypto mine at the old mill, and the name on the meter.</p>
-        <p><a href="/powered-land">Chapter 1</a> · <a href="/arcturus">Chapter 2: Arcturus</a> · <a href="/dark-matter">Chapter 3: Dark Matter</a> · <a href="/ledger">The Ledger</a></p>
+        <h3>Amp Z</h3>
+        <div class="where">Old Southland Paper Mill, Highway 103 East</div>
+        <p>About 1,041 acres optioned for an AI data center campus. In February 2026 the plan was to grow to 2.1 gigawatts, and the City’s water estimate was about 500 gallons a day, about what three households use.</p>
+        <p>A Nov. 22 letter from the developer, released by the City on Dec. 1, now describes two buildings with about 600 megawatts of total demand, an on-site natural gas plant of about 743 megawatts, and cooling water of about 350,000 gallons a year after about 1 million gallons to fill each building. The same letter says the site already has 55 megawatts of existing approved load service from Oncor.</p>
+        <p class="kicker">We have follow-up questions.</p>
+        <span class="src">Sources: Data Center Dynamics, Feb. 5, 2026; City of Lufkin Data Center FAQ; City of Lufkin release, Dec. 1, 2026, with Amp Z’s letter of Nov. 22, 2026. <a href="/powered-land">Powered Land has the full record →</a> <a href="/arcturus">Who uses the 55 megawatts? Chapter 2 →</a></span>
       </div>
       <div class="card">
-        <h3>Land and water</h3>
-        <p>East Texas woods, water and wells from settlement to today, in the records’ own numbers.</p>
-        <p><a href="/forest">The woods are still here. They’re not the same woods. →</a></p>
-        <p><a href="/rivers">Our rivers, creeks and wetlands, in the records →</a></p>
-        <p><a href="/oil-gas">Oil and gas here, in the records →</a></p>
-        <p><a href="/toxins-at-home">Fewer toxins at home: what the agencies say →</a></p>
-        <p><a href="/what-happened-next">What happened next: the record so far →</a></p>
+        <h3>HyperDataGrid</h3>
+        <div class="where">Old Northern Chip Mill, Ben Dunn Road</div>
+        <p>About 40 acres. County Judge Keith Wright says the company has secured power and water agreements and started clearing land. Local officials say it plans to use the wells already on the property, with power from Oncor. The groundwater district issued three permits for the site, dated Oct. 12, 2026, for 13 million gallons a year in all, approved by staff with no board vote.</p>
+        <span class="src">Sources: Data Center Dynamics, citing KLTV; Baxtel data center listing; Pineywoods GCD permits and emails, cited in <a href="/powered-land">Powered Land</a>.</span>
       </div>
       <div class="card">
-        <h3>Meeting Watch</h3>
-        <p>Public meeting notices in Angelina and Nacogdoches counties, checked every hour from 6 AM to 10 PM. Get an email when a new one is posted. Free.</p>
-        <p><a href="/meeting-watch">Get meeting alerts →</a></p>
-      </div>
-      <div class="card">
-        <h3>Records requests</h3>
-        <p>What we asked for, what each agency did, and every legal deadline.</p>
-        <p><a href="/records">See every request →</a></p>
-      </div>
-      <div class="card">
-        <h3>Landowners</h3>
-        <p>Own land in Angelina or Nacogdoches County? Sign up for hearing dates and any filing that fits your land.</p>
-        <p><a href="/landowners">Landowner sign-up →</a></p>
+        <h3>WattBridge</h3>
+        <div class="where">Pineywoods Groundwater Conservation District</div>
+        <p>Approved for 80 million gallons a year in 2024–25 and never drilled. In March 2026 it asked for 1.5 billion gallons a year. The district’s general manager told us on Sept. 22, 2026 that the request had been on hold since July.</p>
+        <span class="src">Source: Pineywoods general manager Wil Blough, email to ETLC, Sept. 22, 2026.</span>
       </div>
     </div>
-    <p style="margin-top:1.2rem"><a href="/our-work">See everything we’re working on →</a></p>
+    <p style="margin-top:1.4rem;font-size:1.05rem"><a href="/projects"><b>See all seven big projects lined up for Angelina County</b></a>, in plain language, with sources.</p>
+  </div></details>
+
+    <p class="after"><a href="/projects"><b>See all seven big projects lined up for Angelina County →</b></a></p>
   </div>
 </section>
 
-<section id="results" class="tint">
-  <div class="wrap">
-    <div class="eyebrow">Results so far</div>
-    <h2>The state changed its plan.</h2>
-    <p class="lead">ETLC was one voice among many. Here’s what has changed since we began speaking up.</p>
-    <ul class="moved">
-      <li><span class="when">May 27, 2026</span>Founder Fawn Zion testifies in Austin on the draft State Water Plan. <a href="https://grailsystems.io/founder">Read her testimony</a>.</li>
-      <li><span class="when">July 23, 2026</span>After more than 1,000 public comments, about 268 of them on data centers and crypto mining, the Water Development Board adopts its plan with new language on data center water use.</li>
-      <li><span class="when">Sept. 21, 2026</span>Governor Abbott orders the TCEQ to halt all permits sought by data centers until ERCOT finishes its audit.</li>
-      <li><span class="when">Oct. 1, 2026</span>The Region I water planning group enters ETLC’s written comment into the record.</li>
-      <li><span class="when">Oct. 9, 2026</span>The City of Lufkin asks the Attorney General for permission to withhold records ETLC requested. We paid the deposit anyway. <a href="/records">Track every request</a>.</li>
-      <li><span class="when">Dec. 8, 2026</span>We speak at the Angelina County Commissioners Court's public forum, before its closed session on whether to offer Amp Z incentives. The commissioners come back and adjourn without taking action. <a href="/what-happened-next">What happened next</a>.</li>
-      <li><span class="when">Dec. 14, 2026</span>County Judge Keith Wright answers us in writing: no current Amp Z application is before the County, and a public hearing will come before a vote on any agreement. <a href="https://pineywoodsledger.com/judge-wright-answers/">Read his answers</a>.</li>
-      <li><span class="when">Dec. 17, 2026</span>The Attorney General rules on the records the City asked to withhold. The City can hold back only the parts he marked and must release the rest.</li>
-      <li><span class="when">Dec. 29, 2026</span>The state is reviewing the mill's new gas plant design on an expedited track while its online records site is down. <a href="https://pineywoodsledger.com/gas-plant-expedited-review/">Read the story</a>.</li>
-    </ul>
-  </div>
-</section>
-
-<section id="basics">
-  <div class="wrap">
+<section id="basics"><div class="wrap">
     <div class="eyebrow">The basics</div>
     <h2>One aquifer, shared by every well.</h2>
     <p class="lead">It’s easy to think of the water under your land as yours alone. It isn’t. A home well, a neighbor’s well and the City of Lufkin’s wells can all draw from the same aquifer, the Carrizo-Wilcox. What one large user pumps comes out of a supply everyone shares.</p>
@@ -347,127 +334,31 @@ html body .hero h1 em{color:#EC8096!important}
       </svg>
       <figcaption class="src">Simplified drawing, not to scale. Family well depths vary; some reach shallower layers. Shown in red: the proposed large users. Amp Z would buy City water; HyperDataGrid plans to use existing wells on its site; WattBridge requested 1.5 billion gallons a year. Dotted: the layer those wells would reach isn’t public yet. We’ve asked for it in records requests. Sources: City of Lufkin Water Production FAQ (12 wells, Carrizo-Wilcox); USGS Water-Supply Paper 849-A (Yegua water near Lufkin); TWDB Report 372 (2009).</figcaption>
     </figure>
-    <div class="plain">
+    <details class="fold" id="basics-more"><summary>How the aquifer works, and who decides</summary><div class="foldin"><div class="plain">
       <div><h3>It refills slowly.</h3><p>Rain soaks in where the aquifer’s sand reaches the surface, then moves through the sand underground, about five to eight feet a year in one study the state cites. Some of this water fell as rain more than 25,000 years ago. <a href="/water-history">The water level here has fallen before</a>. <a href="/drawdown">See what one large well would do now</a>.</p><span class="src">Source: TWDB Report 372 (2009), p. 16, citing Pearson and White (1967). Those ages were measured in the Carrizo Sand of South Texas.</span></div>
       <div><h3>It’s the good water.</h3><p>The City gets its water from the Carrizo-Wilcox for a reason. Water from the Yegua layer near Lufkin has too many minerals for city use unless it’s diluted and treated.</p><span class="src">Source: USGS Water-Supply Paper 849-A, Geology and Ground-Water Resources of the Lufkin Area.</span></div>
       <div><h3>Large users are coming.</h3><p>A data center at the former Southland mill, a second on Ben Dunn Road, and a power company that requested 1.5 billion gallons a year. <a href="#coming">See the three projects</a>.</p></div>
       <div><h3>Two local governments decide how much they take.</h3><p>The Pineywoods Groundwater Conservation District permits new wells. The Lufkin City Council decides whether to sell City water. Those are the two decisions that matter. <a href="#act">Here’s how to be heard</a>.</p></div>
     </div>
-  </div>
-</section>
+  </div></details>
+</div></section>
 
-<section id="coming" class="tint">
+<section id="results"><div class="wrap"><div class="eyebrow">Results so far</div><h2>The state changed its plan.</h2>
+<p class="lead">ETLC was one voice among many. Here’s what has changed since we began speaking up.</p>
+<ul class="moved"><li><span class="when">July 23, 2026</span>After more than 1,000 public comments, about 268 of them on data centers and crypto mining, the Water Development Board adopts its plan with new language on data center water use.</li><li><span class="when">Dec. 8, 2026</span>We speak at the Angelina County Commissioners Court's public forum, before its closed session on whether to offer Amp Z incentives. The commissioners come back and adjourn without taking action. <a href="/what-happened-next">What happened next</a>.</li><li><span class="when">Dec. 14, 2026</span>County Judge Keith Wright answers us in writing: no current Amp Z application is before the County, and a public hearing will come before a vote on any agreement. <a href="https://pineywoodsledger.com/judge-wright-answers/">Read his answers</a>.</li><li><span class="when">Dec. 17, 2026</span>The Attorney General rules on the records the City asked to withhold. The City can hold back only the parts he marked and must release the rest.</li></ul>
+<details class="fold" id="results-more"><summary>The full timeline</summary><div class="foldin"><ul class="moved"><li><span class="when">May 27, 2026</span>Founder Fawn Zion testifies in Austin on the draft State Water Plan. <a href="https://grailsystems.io/founder">Read her testimony</a>.</li><li><span class="when">July 23, 2026</span>After more than 1,000 public comments, about 268 of them on data centers and crypto mining, the Water Development Board adopts its plan with new language on data center water use.</li><li><span class="when">Sept. 21, 2026</span>Governor Abbott orders the TCEQ to halt all permits sought by data centers until ERCOT finishes its audit.</li><li><span class="when">Oct. 1, 2026</span>The Region I water planning group enters ETLC’s written comment into the record.</li><li><span class="when">Oct. 9, 2026</span>The City of Lufkin asks the Attorney General for permission to withhold records ETLC requested. We paid the deposit anyway. <a href="/records">Track every request</a>.</li><li><span class="when">Dec. 8, 2026</span>We speak at the Angelina County Commissioners Court's public forum, before its closed session on whether to offer Amp Z incentives. The commissioners come back and adjourn without taking action. <a href="/what-happened-next">What happened next</a>.</li><li><span class="when">Dec. 14, 2026</span>County Judge Keith Wright answers us in writing: no current Amp Z application is before the County, and a public hearing will come before a vote on any agreement. <a href="https://pineywoodsledger.com/judge-wright-answers/">Read his answers</a>.</li><li><span class="when">Dec. 17, 2026</span>The Attorney General rules on the records the City asked to withhold. The City can hold back only the parts he marked and must release the rest.</li><li><span class="when">Dec. 29, 2026</span>The state is reviewing the mill's new gas plant design on an expedited track while its online records site is down. <a href="https://pineywoodsledger.com/gas-plant-expedited-review/">Read the story</a>.</li></ul></div></details>
+</div></section>
+
+<section id="start" class="tint">
   <div class="wrap">
-    <div class="eyebrow">What’s coming to Lufkin</div>
-    <h2>Three projects, one aquifer.</h2>
-    <p class="lead">Every figure here comes from a public record or a published report, and its source is listed right below it. If we can’t document it, we don’t publish it.</p>
-    <div class="cards">
-      <div class="card">
-        <h3>Amp Z</h3>
-        <div class="where">Old Southland Paper Mill, Highway 103 East</div>
-        <p>About 1,041 acres optioned for an AI data center campus. In February 2026 the plan was to grow to 2.1 gigawatts, and the City’s water estimate was about 500 gallons a day, about what three households use.</p>
-        <p>A Nov. 22 letter from the developer, released by the City on Dec. 1, now describes two buildings with about 600 megawatts of total demand, an on-site natural gas plant of about 743 megawatts, and cooling water of about 350,000 gallons a year after about 1 million gallons to fill each building. The same letter says the site already has 55 megawatts of existing approved load service from Oncor.</p>
-        <p class="kicker">We have follow-up questions.</p>
-        <span class="src">Sources: Data Center Dynamics, Feb. 5, 2026; City of Lufkin Data Center FAQ; City of Lufkin release, Dec. 1, 2026, with Amp Z’s letter of Nov. 22, 2026. <a href="/powered-land">Powered Land has the full record →</a> <a href="/arcturus">Who uses the 55 megawatts? Chapter 2 →</a></span>
-      </div>
-      <div class="card">
-        <h3>HyperDataGrid</h3>
-        <div class="where">Old Northern Chip Mill, Ben Dunn Road</div>
-        <p>About 40 acres. County Judge Keith Wright says the company has secured power and water agreements and started clearing land. Local officials say it plans to use the wells already on the property, with power from Oncor. The groundwater district issued three permits for the site, dated Oct. 12, 2026, for 13 million gallons a year in all, approved by staff with no board vote.</p>
-        <span class="src">Sources: Data Center Dynamics, citing KLTV; Baxtel data center listing; Pineywoods GCD permits and emails, cited in <a href="/powered-land">Powered Land</a>.</span>
-      </div>
-      <div class="card">
-        <h3>WattBridge</h3>
-        <div class="where">Pineywoods Groundwater Conservation District</div>
-        <p>Approved for 80 million gallons a year in 2024–25 and never drilled. In March 2026 it asked for 1.5 billion gallons a year. The district’s general manager told us on Sept. 22, 2026 that the request had been on hold since July.</p>
-        <span class="src">Source: Pineywoods general manager Wil Blough, email to ETLC, Sept. 22, 2026.</span>
-      </div>
+    <div class="eyebrow">Start where you are</div>
+    <h2>What brings you here?</h2>
+    <div class="paths">
+      <a class="path" href="/your-say"><b>I live here</b><span>See who decides what, when they meet, and how to speak.</span><i>Where you get a say →</i></a>
+      <a class="path" href="/landowners"><b>I own land</b><span>Sign up for hearing dates and any filing that fits your land.</span><i>Landowner sign-up →</i></a>
+      <a class="path" href="/press"><b>I’m a reporter</b><span>The records, the sources, and how to reach us.</span><i>For reporters →</i></a>
+      <a class="path" href="#help"><b>I want to help</b><span>Join the group, donate, or share this page.</span><i>Ways to help →</i></a>
     </div>
-    <p style="margin-top:1.4rem;font-size:1.05rem"><a href="/projects"><b>See all seven big projects lined up for Angelina County</b></a>, in plain language, with sources.</p>
-  </div>
-</section>
-
-<section id="good-water">
-  <div class="wrap">
-    <div class="eyebrow">What we’re for</div>
-    <h2>Leave the good water for the people.</h2>
-    <p class="lead">We’re not asking anyone to shut anything down. We’re asking that drinking-quality water be saved for people, and that servers be cooled with lower-grade or reused water. The idea is called fit-for-purpose water, and Texas law already has the tools.</p>
-    <div class="ask">
-      <p><strong>The groundwater district has the power to do it.</strong> Texas law lets a district adopt different rules for each aquifer, or even each layer of one, inside its boundaries. Pineywoods could hold the Carrizo-Wilcox to tighter limits than the saltier layers.</p>
-      <p><strong>The state has already mapped brackish water for heavy use.</strong> Since 2015 the Water Development Board has designated 31 brackish groundwater production zones. None has been added since 2019, and none is in Deep East Texas, so for now the better option is water the City already owns.</p>
-      <p><strong>The City can require it in the contract.</strong> The City owns the wells it would sell from. Any water deal can require a data center to cool with reused or lower-grade water. <a href="/good-water">The City already owns river and lake water it bought for industry</a>.</p>
-      <span class="src">Sources: Texas Water Code §36.116(d); House Bill 30 (2015) and TWDB brackish groundwater production zone designations.</span>
-    </div>
-  </div>
-</section>
-
-<section id="act" style="padding-top:0">
-  <div class="wrap">
-    <div class="eyebrow">What you can do</div>
-    <h2>Two decisions. Be heard on both.</h2>
-    <p class="lead"><a href="/your-say"><strong>This is your home, and you have a say.</strong> See who decides what, when they meet, and how to speak →</a></p>
-    <ol class="steps">
-      <li><strong>Watch the agendas.</strong> The Lufkin City Council votes on selling City water. The Pineywoods Groundwater Conservation District board votes on new wells. Texas law requires both to post an agenda at least 72 hours before a meeting. When a data center item appears on one, we’ll post it here and in the group.</li>
-      <li><strong>Come and sign up to speak.</strong> You’ll have a few minutes. You don’t need notes. Give your name, where you live, and one sentence:<div class="say">“Save the Carrizo-Wilcox for the people who drink it. Require large users to cool with lower-grade or reused water, and put that in writing.”</div></li>
-      <li><strong>Put it in writing.</strong> A short email to the board before the meeting becomes part of the record, even if you can’t be there.</li>
-      <li><strong>Bring a neighbor.</strong> Turnout matters. <a href="#help">Join us</a>.</li>
-    </ol>
-    <span class="src">Source: Texas Government Code §551.043 (72-hour notice).</span>
-  </div>
-</section>
-
-<section id="listen" class="tint">
-  <div class="wrap">
-    <div class="eyebrow">From the public record</div>
-    <h2>“You own the water rights, which means you own the choice.”</h2>
-    <p class="lead">That statement was made to the Lufkin Planning and Zoning Commission on Feb. 9, 2026. The official minutes record it as “concerns.” We got the City’s own recording through a public records request. Listen for yourself.</p>
-    <div class="btns"><a class="btn solid" href="https://grailsystems.io/carrizo_wilcox_aquifer/audio#feb9">Listen to the recordings →</a></div>
-    <span class="src">Source: City of Lufkin meeting recordings and minutes, released to ETLC under request CRR-2026-348.</span>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="eyebrow">The bigger picture</div>
-    <h2>East Texas is in the queue.</h2>
-    <p class="lead">ERCOT keeps a list of every power project asking to connect to the Texas grid. Here’s what that list showed for the 15 East Texas counties we track.</p>
-    <div class="nums">
-      <div class="num"><b>134</b><span>projects in the grid queue</span></div>
-      <div class="num"><b>37.3 GW</b><span>of total capacity asking to connect</span></div>
-      <div class="num"><b>14,916 MW</b><span>of it from gas plants</span></div>
-      <div class="num"><b>56</b><span>with interconnection agreements already signed</span></div>
-    </div>
-    <span class="src">Source: ERCOT Generator Interconnection Status report, November 2026. <a href="/ercot-tracker/">Browse every project →</a></span>
-  </div>
-</section>
-
-<section id="tools">
-  <div class="wrap">
-    <div class="eyebrow">The evidence</div>
-    <h2>Check it yourself.</h2>
-    <p class="lead">These tools are built by <a href="https://grailsystems.io/">Grail Systems</a> and open to everyone. No login and no paywall.</p>
-    <div class="tools">
-      <a class="tool" href="https://grailsystems.io/carrizo_wilcox_aquifer/"><b>Aquifer Defense Grid</b><span>Projects, permits, water levels and EPA violations on one map. Every point links to its record.</span></a>
-      <a class="tool" href="/records"><b>Records requests</b><span>What we asked for, what each agency did, and every legal deadline.</span></a>
-      <a class="tool" href="https://grailsystems.io/carrizo_wilcox_aquifer/follow-the-money"><b>Follow the Money</b><span>Energy and utility money to Deep East Texas officials, next to how they voted.</span></a>
-      <a class="tool" href="/powered-land"><b>Powered Land</b><span>How East Texas water is being committed out of public view.</span></a>
-      <a class="tool" href="/ledger"><b>The Piney Woods Ledger</b><span>One record on every cover, with its source printed on it.</span></a>
-      <a class="tool" href="/meeting-watch"><b>Meeting Watch</b><span>An email when a new public meeting notice is posted in Angelina or Nacogdoches County. Free.</span></a>
-      <a class="tool" href="/ercot-tracker/"><b>Grid queue tracker</b><span>All 134 projects from ERCOT’s November 2026 report, by county and fuel.</span></a>
-      <a class="tool" href="https://grailsystems.io/founder"><b>Our founder</b><span>Fawn Elizabeth Zion: her testimony, her proposals, and the work so far.</span></a>
-    </div>
-  </div>
-</section>
-
-<section id="town" style="padding-top:0">
-  <div class="wrap">
-    <div class="eyebrow">Do this in your town</div>
-    <h2>You don’t need a title to take part.</h2>
-    <ol class="steps">
-      <li><strong>Ask in writing.</strong> A public information request usually costs little and puts the agency on a legal deadline. Our <a href="/records">records page</a> shows exactly what we asked for. You’re welcome to copy it.</li>
-      <li><strong>Find your regional water planning group.</strong> Texas has 16. They set the water demand estimates, and few people comment. Yours will be noticed.</li>
-      <li><strong>Come and speak plainly.</strong> Fifteen people spoke for themselves at the Austin hearing, and the plan changed.</li>
-    </ol>
   </div>
 </section>
 
@@ -477,9 +368,9 @@ html body .hero h1 em{color:#EC8096!important}
     <h2>This work depends on neighbors.</h2>
     <p class="lead">We don’t have big funding. We’re neighbors in Angelina County working from public records, along with residents who are tired of being the last to know. Here’s how you can stand with us.</p>
     <div class="help-proof">
-      <span><b>927</b>neighbors in the group (Dec. 11, 2026)</span>
+      <span><b>992</b>neighbors in the group (Dec. 31, 2026)</span>
       <span><b>2,827</b>signed the petition to stop the Lufkin data center (April 2026)</span>
-      <span><b>24</b>records requests filed (as of Nov. 26, 2026; <a href="/records">see them all</a>)</span>
+      <span><b>30+</b>records requests to the City of Lufkin (Dec. 31, 2026; <a href="/records">see them all</a>)</span>
     </div>
     <div class="ways">
       <div class="way">
@@ -520,9 +411,103 @@ html body .hero h1 em{color:#EC8096!important}
   </div>
 </section>
 
-<section id="words" style="padding-top:0">
-  <div class="wrap">
-    <details class="fold"><summary>Glossary: terms used on this site</summary>
+<section id="more" class="tint"><div class="wrap"><h2>More from the coalition</h2><details class="fold" id="work"><summary>Everything we do</summary><div class="foldin">
+    <div class="cards">
+      <div class="card">
+        <h3>Powered Land</h3>
+        <p>Our investigation, in three chapters: the water, the crypto mine at the old mill, and the name on the meter.</p>
+        <p><a href="/powered-land">Chapter 1</a> · <a href="/arcturus">Chapter 2: Arcturus</a> · <a href="/dark-matter">Chapter 3: Dark Matter</a> · <a href="/ledger">The Ledger</a></p>
+      </div>
+      <div class="card">
+        <h3>Land and water</h3>
+        <p>East Texas woods, water and wells from settlement to today, in the records’ own numbers.</p>
+        <p><a href="/forest">The woods are still here. They’re not the same woods. →</a></p>
+        <p><a href="/rivers">Our rivers, creeks and wetlands, in the records →</a></p>
+        <p><a href="/oil-gas">Oil and gas here, in the records →</a></p>
+        <p><a href="/toxins-at-home">Fewer toxins at home: what the agencies say →</a></p>
+        <p><a href="/what-happened-next">What happened next: the record so far →</a></p>
+      </div>
+      <div class="card">
+        <h3>Meeting Watch</h3>
+        <p>Public meeting notices in Angelina and Nacogdoches counties, checked every hour from 6 AM to 10 PM. Get an email when a new one is posted. Free.</p>
+        <p><a href="/meeting-watch">Get meeting alerts →</a></p>
+      </div>
+      <div class="card">
+        <h3>Records requests</h3>
+        <p>What we asked for, what each agency did, and every legal deadline.</p>
+        <p><a href="/records">See every request →</a></p>
+      </div>
+      <div class="card">
+        <h3>Landowners</h3>
+        <p>Own land in Angelina or Nacogdoches County? Sign up for hearing dates and any filing that fits your land.</p>
+        <p><a href="/landowners">Landowner sign-up →</a></p>
+      </div>
+    </div>
+    <p style="margin-top:1.2rem"><a href="/our-work">See everything we’re working on →</a></p>
+  </div></details>
+<details class="fold" id="act"><summary>How to be heard on both decisions</summary><div class="foldin">
+    <p class="lead"><a href="/your-say"><strong>This is your home, and you have a say.</strong> See who decides what, when they meet, and how to speak →</a></p>
+    <ol class="steps">
+      <li><strong>Watch the agendas.</strong> The Lufkin City Council votes on selling City water. The Pineywoods Groundwater Conservation District board votes on new wells. Texas law requires both to post an agenda at least 72 hours before a meeting. When a data center item appears on one, we’ll post it here and in the group.</li>
+      <li><strong>Come and sign up to speak.</strong> You’ll have a few minutes. You don’t need notes. Give your name, where you live, and one sentence:<div class="say">“Save the Carrizo-Wilcox for the people who drink it. Require large users to cool with lower-grade or reused water, and put that in writing.”</div></li>
+      <li><strong>Put it in writing.</strong> A short email to the board before the meeting becomes part of the record, even if you can’t be there.</li>
+      <li><strong>Bring a neighbor.</strong> Turnout matters. <a href="#help">Join us</a>.</li>
+    </ol>
+    <span class="src">Source: Texas Government Code §551.043 (72-hour notice).</span>
+  </div></details>
+<details class="fold" id="good-water"><summary>What we’re for: leave the good water for the people</summary><div class="foldin">
+    <p class="lead">We’re asking that drinking-quality water be saved for people, and that servers be cooled with lower-grade or reused water. The idea is called fit-for-purpose water, and Texas law already has the tools.</p>
+    <div class="ask">
+      <p><strong>The groundwater district has the power to do it.</strong> Texas law lets a district adopt different rules for each aquifer, or even each layer of one, inside its boundaries. Pineywoods could hold the Carrizo-Wilcox to tighter limits than the saltier layers.</p>
+      <p><strong>The state has already mapped brackish water for heavy use.</strong> Since 2015 the Water Development Board has designated 31 brackish groundwater production zones. None has been added since 2019, and none is in Deep East Texas, so for now the better option is water the City already owns.</p>
+      <p><strong>The City can require it in the contract.</strong> The City owns the wells it would sell from. Any water deal can require a data center to cool with reused or lower-grade water. <a href="/good-water">The City already owns river and lake water it bought for industry</a>.</p>
+      <span class="src">Sources: Texas Water Code §36.116(d); House Bill 30 (2015) and TWDB brackish groundwater production zone designations.</span>
+    </div>
+  </div></details>
+<details class="fold" id="tools"><summary>Check it yourself: the maps and trackers</summary><div class="foldin">
+    <p class="lead">These tools are built by <a href="https://grailsystems.io/">Grail Systems</a> and open to everyone. No login and no paywall.</p>
+    <div class="tools">
+      <a class="tool" href="https://grailsystems.io/carrizo_wilcox_aquifer/"><b>Aquifer Defense Grid</b><span>Projects, permits, water levels and EPA violations on one map. Every point links to its record.</span></a>
+      <a class="tool" href="/records"><b>Records requests</b><span>What we asked for, what each agency did, and every legal deadline.</span></a>
+      <a class="tool" href="https://grailsystems.io/carrizo_wilcox_aquifer/follow-the-money"><b>Follow the Money</b><span>Energy and utility money to Deep East Texas officials, next to how they voted.</span></a>
+      <a class="tool" href="/powered-land"><b>Powered Land</b><span>How East Texas water is being committed out of public view.</span></a>
+      <a class="tool" href="/ledger"><b>The Pineywoods Ledger</b><span>One record on every cover, with its source printed on it.</span></a>
+      <a class="tool" href="/meeting-watch"><b>Meeting Watch</b><span>An email when a new public meeting notice is posted in Angelina or Nacogdoches County. Free.</span></a>
+      <a class="tool" href="/ercot-tracker/"><b>Grid queue tracker</b><span>All 134 projects from ERCOT’s November 2026 report, by county and fuel.</span></a>
+      <a class="tool" href="https://grailsystems.io/founder"><b>Our founder</b><span>Fawn Elizabeth Zion: her testimony, her proposals, and the work so far.</span></a>
+    </div>
+  </div></details>
+<details class="fold" id="queue"><summary>East Texas is in the queue: 134 grid projects</summary><div class="foldin"><div class="band inband">
+    <p class="lead">ERCOT keeps a list of every power project asking to connect to the Texas grid. Here’s what that list showed for the 15 East Texas counties we track.</p>
+    <div class="nums">
+      <div class="num"><b>134</b><span>projects in the grid queue</span></div>
+      <div class="num"><b>37.3 GW</b><span>of total capacity asking to connect</span></div>
+      <div class="num"><b>14,916 MW</b><span>of it from gas plants</span></div>
+      <div class="num"><b>56</b><span>with interconnection agreements already signed</span></div>
+    </div>
+    <span class="src">Source: ERCOT Generator Interconnection Status report, November 2026. <a href="/ercot-tracker/">Browse every project →</a></span>
+  </div></div></details>
+<details class="fold" id="town"><summary>Do this in your town</summary><div class="foldin">
+    <ol class="steps">
+      <li><strong>Ask in writing.</strong> A public information request usually costs little and puts the agency on a legal deadline. Our <a href="/records">records page</a> shows exactly what we asked for. You’re welcome to copy it.</li>
+      <li><strong>Find your regional water planning group.</strong> Texas has 16. They set the water demand estimates, and few people comment. Yours will be noticed.</li>
+      <li><strong>Come and speak plainly.</strong> Fifteen people spoke for themselves at the Austin hearing, and the plan changed.</li>
+    </ol>
+  </div></details>
+<details class="fold" id="tip"><summary>Seen something? Send us a tip</summary><div class="foldin">
+    <p class="lead">New construction, a lease offer, a well being drilled, a document the public should see. This opens an email to the coalition with your note filled in.</p>
+    <div class="tip">
+      <label for="t-sub">What is it?</label>
+      <input id="t-sub" type="text" placeholder="New clearing on Ben Dunn Road">
+      <label for="t-where">Where?</label>
+      <input id="t-where" type="text" placeholder="County, road or nearest landmark">
+      <label for="t-body">What did you see, and when?</label>
+      <textarea id="t-body" placeholder="Company names, dates, what it looked like. Photos can go in the email."></textarea>
+      <button type="button" id="t-send">Open the email</button>
+      <p class="fine">Email isn’t anonymous. If you need to stay unnamed, tell us and we’ll keep your name private. We check every tip before anything goes public.</p>
+    </div>
+  </div></details>
+<details class="fold" id="words"><summary>Glossary: terms used on this site</summary>
     <dl class="words">
       <div><dt>Aquifer</dt><dd>Water held underground in the spaces between grains of sand and rock. Wells draw from it.</dd></div>
       <div><dt>Carrizo-Wilcox</dt><dd>The large aquifer under Deep East Texas. Lufkin, Nacogdoches and many household wells draw from it.</dd></div>
@@ -536,31 +521,10 @@ html body .hero h1 em{color:#EC8096!important}
       <div><dt>SUP</dt><dd>Specific use permit: City permission for a use the zoning doesn’t normally allow.</dd></div>
       <div><dt>ETJ</dt><dd>Extraterritorial jurisdiction: a band of land just outside city limits where the City has some authority. The old Southland mill sits outside city limits.</dd></div>
     </dl>
-    </details>
-  </div>
-</section>
-
-<section id="tip" class="tint">
-  <div class="wrap">
-    <div class="eyebrow">Send us a tip</div>
-    <h2>Seen something? Tell us.</h2>
-    <p class="lead">New construction, a lease offer, a well being drilled, a document the public should see. This opens an email to the coalition with your note filled in.</p>
-    <div class="tip">
-      <label for="t-sub">What is it?</label>
-      <input id="t-sub" type="text" placeholder="New clearing on Ben Dunn Road">
-      <label for="t-where">Where?</label>
-      <input id="t-where" type="text" placeholder="County, road or nearest landmark">
-      <label for="t-body">What did you see, and when?</label>
-      <textarea id="t-body" placeholder="Company names, dates, what it looked like. Photos can go in the email."></textarea>
-      <button type="button" id="t-send">Open the email</button>
-      <p class="fine">Email isn’t anonymous. If you need to stay unnamed, tell us and we’ll keep your name private. We check every tip before anything goes public.</p>
-    </div>
-  </div>
-</section>
+    </details></div></section>
 </main>
 
 <footer>
-<a href="https://groundtruthtexas.org/texas">Ground Truth Texas: statewide map of data centers and crypto mines, by Grail Systems</a>
   <div class="wrap">
     <div class="cols">
       <div><strong>East Texas Legacy Coalition</strong>Founded by Fawn Elizabeth Zion.<br>Angelina County, Texas.</div>
@@ -570,6 +534,7 @@ html body .hero h1 em{color:#EC8096!important}
         <li><a href="/ercot-tracker/">Grid queue tracker</a></li>
         <li><a href="https://easttexaslegacy.org/library">Library: every source</a></li>
         <li><a href="/drawdown">Drawdown model</a></li>
+        <li><a href="https://groundtruthtexas.org/texas">Ground Truth Texas: statewide map</a></li>
       </ul>
       <ul>
         <li><a href="https://www.facebook.com/groups/1249053690274921/">Join the Facebook group</a></li>
@@ -589,7 +554,7 @@ html body .hero h1 em{color:#EC8096!important}
         <li><a href="https://easttexaslegacy.org/">Our heritage: easttexaslegacy.org</a></li>
       </ul>
     </div>
-    <div class="small">© 2026 East Texas Legacy Coalition · Built by <a href="https://grailsystems.io/">Grail Systems</a></div>
+    <div class="small">© 2026–2027 East Texas Legacy Coalition · Built by <a href="https://grailsystems.io/">Grail Systems</a></div>
   </div>
 </footer>
 
@@ -603,7 +568,7 @@ document.getElementById('t-send').addEventListener('click', function () {
   window.location.href = 'mailto:hello@easttexaslegacycoalition.org?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 });
 document.getElementById('share-btn').addEventListener('click', function () {
-  var d = {title: 'East Texas Legacy Coalition', text: 'They want the water. We want it in writing.', url: 'https://easttexaslegacy.org/'};
+  var d = {title: 'East Texas Legacy Coalition', text: 'They want the water. We want it in writing.', url: 'https://easttexaslegacycoalition.org/'};
   if (navigator.share) { navigator.share(d).catch(function(){}); }
   else if (navigator.clipboard) { navigator.clipboard.writeText(d.url).then(function(){ document.getElementById('share-btn').textContent = 'Link copied. Now paste it somewhere.'; }); }
 });
@@ -617,8 +582,12 @@ window.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 <a class="float-help hide" href="#help">💚 Help protect the Piney Woods</a>
+<script>
+/* a link to a folded part opens it */
+(function(){function o(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(!e)return;for(var p=e;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;e.scrollIntoView();}
+addEventListener('hashchange',o);addEventListener('DOMContentLoaded',o);document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(a&&a.hash===location.hash)setTimeout(o,0);});})();
+</script>
 <script src="/donate.js" defer></script>
-<script src="/gma11-alert.js" defer></script>
 <script src="/atlas.js" defer></script>
 </body>
 </html>
